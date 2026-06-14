@@ -1131,13 +1131,41 @@ window.addEventListener('DOMContentLoaded', async () => {
       
     const matchesData = await matchesRes.json();
     const fallbackUrl = yacineChannels.length > 0 ? yacineChannels[0].url : '';
-    const matchChannels = (matchesData.data || []).map(m => ({
-      name: `${m.team1.name} vs ${m.team2.name} [${m.clock || m.status}]`,
-      url: fallbackUrl,
-      logo: m.team1.logo || 'https://a.espncdn.com/i/teamlogos/default-soccer.png',
-      cat: 'worldcup',
-      isYacine: true
-    }));
+    
+    let matchesList = matchesData.data || [];
+    // Sort matches: Live first, Upcoming next, Finished last
+    matchesList.sort((a, b) => {
+        const order = { 'in': 1, 'pre': 2, 'post': 3 };
+        const statusA = order[a.status] || 4;
+        const statusB = order[b.status] || 4;
+        
+        if (statusA !== statusB) return statusA - statusB;
+        
+        const timeA = new Date(a.date).getTime() || 0;
+        const timeB = new Date(b.date).getTime() || 0;
+        
+        // If finished, show most recently finished first
+        if (a.status === 'post') return timeB - timeA;
+        // Otherwise, show soonest matches first
+        return timeA - timeB;
+    });
+
+    const matchChannels = matchesList.map(m => {
+      let statusText = m.clock || m.status;
+      let displayName = `${m.team1.name} vs ${m.team2.name}`;
+      
+      if (m.status === 'in') displayName = `🔴 LIVE: ${displayName} [${statusText}]`;
+      else if (m.status === 'pre') displayName = `📅 ${displayName} [${new Date(m.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}]`;
+      else displayName = `🏁 ${displayName} [${m.score}]`;
+
+      return {
+        name: displayName,
+        url: fallbackUrl,
+        logo: m.team1.logo || 'https://a.espncdn.com/i/teamlogos/default-soccer.png',
+        cat: 'worldcup',
+        isYacine: true
+      };
+    });
       
     if (yacineChannels.length > 0 || matchChannels.length > 0) {
       ALL_CHANNELS.push(...matchChannels, ...yacineChannels);
