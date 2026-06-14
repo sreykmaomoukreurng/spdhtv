@@ -1,7 +1,20 @@
 import json
+import base64
 
 with open("pdtvhd_channels.json", "r", encoding="utf-8") as f:
     channels_list = json.load(f)
+
+# Encrypt URLs to prevent scraping
+def obfuscate_url(url):
+    if not url: return url
+    key = "SPHDTV_SECURE"
+    encrypted = "".join(chr(ord(c) ^ ord(key[i % len(key)])) for i, c in enumerate(url))
+    return base64.b64encode(encrypted.encode('utf-8')).decode('utf-8')
+
+for ch in channels_list:
+    if ch.get('url'):
+        ch['url'] = obfuscate_url(ch['url'])
+        ch['isEncrypted'] = True
 
 channels_js = "const ALL_CHANNELS = " + json.dumps(channels_list, indent=2, ensure_ascii=False) + ";"
 
@@ -659,8 +672,27 @@ function renderList() {{
 }}
 
 // ─── PLAYBACK ───
+function decryptUrl(encoded) {{
+  if (!encoded) return encoded;
+  try {{
+    const key = "SPHDTV_SECURE";
+    const decoded = atob(encoded);
+    let result = "";
+    for (let i = 0; i < decoded.length; i++) {{
+      result += String.fromCharCode(decoded.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+    }}
+    return result;
+  }} catch(e) {{
+    return encoded;
+  }}
+}}
+
 async function playChannel(chJsonStr) {{
   const ch = JSON.parse(decodeURIComponent(chJsonStr));
+  
+  if (ch.isEncrypted && ch.url) {{
+    ch.url = decryptUrl(ch.url);
+  }}
   
   if (ch.isYacine && !ch.url && ch.id) {{
     document.getElementById('now-title').textContent = "Loading stream...";
