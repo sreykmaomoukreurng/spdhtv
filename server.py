@@ -90,24 +90,40 @@ def fetch_fifa_matches():
                 if "World Cup" not in comp_name and m.get("IdCompetition") != "17":
                     continue
                 
-                h_team = m.get("Home", {}).get("ShortName") or m.get("PlaceHolderA") or "TBD"
-                a_team = m.get("Away", {}).get("ShortName") or m.get("PlaceHolderB") or "TBD"
+                h_team_obj = m.get("Home", {})
+                a_team_obj = m.get("Away", {})
                 
-                h_flag_raw = m.get("Home", {}).get("PictureUrl")
+                def get_team_name(team_obj, placeholder):
+                    name = team_obj.get("ShortName")
+                    if name: return name
+                    tn_list = team_obj.get("TeamName", [])
+                    if tn_list and len(tn_list) > 0:
+                        return tn_list[0].get("Description", "")
+                    return team_obj.get(placeholder) or "TBD"
+
+                h_team = get_team_name(h_team_obj, "PlaceHolderA")
+                a_team = get_team_name(a_team_obj, "PlaceHolderB")
+                
+                # If the team name is still a placeholder like 'E1' or 'W44', and the match is somehow live or finished, skip it (FIFA API test data glitch)
+                status_raw = m.get("MatchStatus", 0)
+                if status_raw in [1, 3] and (len(h_team) <= 3 or len(a_team) <= 3) and any(char.isdigit() for char in h_team):
+                    continue
+
+                h_flag_raw = h_team_obj.get("PictureUrl")
                 if h_flag_raw:
                     h_flag = h_flag_raw.replace("{format}", "sq").replace("{size}", "2")
                 else:
-                    h_country = m.get("Home", {}).get("IdCountry")
+                    h_country = h_team_obj.get("IdCountry")
                     if h_country:
                         h_flag = f"https://api.fifa.com/api/v3/picture/flags-sq-2/{h_country}"
                     else:
                         h_flag = "https://a.espncdn.com/i/teamlogos/default-soccer.png"
                         
-                a_flag_raw = m.get("Away", {}).get("PictureUrl")
+                a_flag_raw = a_team_obj.get("PictureUrl")
                 if a_flag_raw:
                     a_flag = a_flag_raw.replace("{format}", "sq").replace("{size}", "2")
                 else:
-                    a_country = m.get("Away", {}).get("IdCountry")
+                    a_country = a_team_obj.get("IdCountry")
                     if a_country:
                         a_flag = f"https://api.fifa.com/api/v3/picture/flags-sq-2/{a_country}"
                     else:
