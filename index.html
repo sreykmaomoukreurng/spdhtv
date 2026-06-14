@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>SPHDTV · Cinematic Live TV</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
+<style>
+  :root {
+    --bg: #000000;
+    --ui-bg: rgba(10, 15, 28, 0.85);
+    --ui-bg-hover: rgba(15, 22, 40, 0.95);
+    --border: rgba(255, 255, 255, 0.1);
+    --accent: #00d4ff;
+    --text: #ffffff;
+    --muted: #8c9baf;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow: hidden;
+    width: 100vw;
+    height: 100vh;
+    /* Safe area support for notched phones */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+  }
+
+  /* ── VIDEO CONTAINER ── */
+  #video-container {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #video-player {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .player-spinner {
+    position: absolute;
+    width: 60px; height: 60px;
+    border: 4px solid rgba(255,255,255,0.1);
+    border-top-color: var(--accent);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+    display: none;
+    z-index: 2;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .player-spinner.show { display: block; }
+
+  .player-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 24px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    z-index: 2;
+    background: radial-gradient(circle at center, #111 0%, #000 100%);
+  }
+  .player-placeholder.hidden { display: none; }
+
+  /* ── UI OVERLAY ── */
+  #ui-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    /* ALWAYS let clicks pass through the empty background to hit the video */
+    pointer-events: none; 
+    transition: opacity 0.4s ease-in-out;
+  }
+
+  #ui-layer.active {
+    opacity: 1;
+  }
+
+  #ui-layer.idle {
+    opacity: 0;
+  }
+
+  /* Reactivate pointer events for the interactive menus */
+  .top-bar, #playlist-sidebar {
+    pointer-events: auto;
+  }
+
+  /* Top Bar */
+  .top-bar {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 80px;
+    padding: 0 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.9) 0%, transparent 100%);
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+  }
+  .logo span { color: var(--accent); }
+
+  .now-playing-info {
+    text-align: center;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+    flex: 1;
+    margin: 0 10px;
+    min-width: 0; /* allows truncation */
+  }
+  .now-playing-title { 
+    font-size: 20px; 
+    font-weight: 700; 
+    white-space: nowrap; 
+    overflow: hidden; 
+    text-overflow: ellipsis;
+  }
+  .now-playing-cat { 
+    font-size: 13px; 
+    color: var(--accent); 
+    font-weight: 600; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+  }
+
+  .top-controls {
+    display: flex;
+    gap: 12px;
+  }
+
+  .cc-btn, .toggle-playlist-btn {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    backdrop-filter: blur(5px);
+    white-space: nowrap;
+  }
+  .cc-btn:hover, .toggle-playlist-btn:hover {
+    background: rgba(255,255,255,0.2);
+    border-color: #fff;
+  }
+  
+  .cc-btn {
+    font-weight: 800;
+    padding: 10px 16px;
+  }
+  .cc-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .cc-btn.hidden {
+    display: none;
+  }
+
+  /* Sidebar Playlist */
+  #playlist-sidebar {
+    position: absolute;
+    top: 0; right: 0; bottom: 0;
+    width: 400px;
+    max-width: 100vw;
+    background: var(--ui-bg);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--border);
+    transform: translateX(100%);
+    transition: transform 0.4s cubic-bezier(0.2, 1, 0.3, 1);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -10px 0 30px rgba(0,0,0,0.5);
+  }
+
+  #playlist-sidebar.open {
+    transform: translateX(0);
+  }
+
+  .sidebar-header {
+    padding: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .search-input {
+    width: 100%;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-input:focus { border-color: var(--accent); }
+
+  .cat-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cat-tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s;
+  }
+  .cat-tab:hover { background: rgba(255,255,255,0.05); color: #fff; }
+  .cat-tab.active { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  .channels-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 12px;
+  }
+  .channels-list::-webkit-scrollbar { width: 6px; }
+  .channels-list::-webkit-scrollbar-track { background: transparent; }
+  .channels-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 3px; }
+
+  .ch-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s;
+    border: 1px solid transparent;
+  }
+  .ch-item:hover { background: var(--ui-bg-hover); }
+  .ch-item.active { background: rgba(0, 212, 255, 0.1); border-color: rgba(0, 212, 255, 0.3); }
+
+  .ch-item-logo {
+    width: 48px;
+    height: 36px;
+    background: rgba(0,0,0,0.5);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+  }
+  .ch-item-logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+  .ch-item-info { flex: 1; min-width: 0; }
+  .ch-item-name { font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ch-item-cat { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .ch-item.active .ch-item-name { color: var(--accent); }
+
+  /* ── MOBILE FIRST MEDIA QUERIES ── */
+  @media (max-width: 768px) {
+    .top-bar {
+      padding: 0 16px;
+      height: 60px;
+    }
+    .logo { font-size: 20px; }
+    .now-playing-title { font-size: 16px; }
+    .now-playing-cat { font-size: 10px; }
+    .toggle-playlist-btn {
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+    
+    /* Turn Sidebar into a Bottom Drawer */
+    #playlist-sidebar {
+      top: auto;
+      left: 0;
+      width: 100vw;
+      height: 75vh;
+      border-left: none;
+      border-top: 1px solid var(--border);
+      transform: translateY(100%);
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.5);
+      border-top-left-radius: 20px;
+      border-top-right-radius: 20px;
+    }
+    #playlist-sidebar.open {
+      transform: translateY(0);
+    }
+    .player-placeholder {
+      font-size: 18px;
+    }
+  }
+
+</style>
+</head>
+<body>
+
+  <!-- VIDEO PLAYER -->
+  <div id="video-container">
+    <div class="player-placeholder" id="placeholder">SPHDTV Theater</div>
+    <div class="player-spinner" id="spinner"></div>
+    <video id="video-player" controls autoplay playsinline></video>
+  </div>
+
+  <!-- UI OVERLAY -->
+  <div id="ui-layer" class="active">
+    
+    <!-- Top Bar -->
+    <nav class="top-bar">
+      <div class="logo">SPHD<span>TV</span></div>
+      
+      <div class="now-playing-info">
+        <div class="now-playing-title" id="now-title">Select a channel</div>
+        <div class="now-playing-cat" id="now-cat"></div>
+      </div>
+      
+      <div class="top-controls">
+        <button class="cc-btn hidden" id="cc-btn" onclick="toggleCC()">CC</button>
+        <button class="toggle-playlist-btn" onclick="togglePlaylist()">☰ Playlist</button>
+      </div>
+    </nav>
+
+    <!-- Sidebar Playlist -->
+    <aside id="playlist-sidebar" class="open">
+      <div class="sidebar-header">
+        <input type="text" class="search-input" id="search" placeholder="Search channels..." autocomplete="off">
+      </div>
+      
+      <div class="cat-tabs" id="cat-tabs">
+        <!-- Tabs generated by JS -->
+      </div>
+      
+      <div class="channels-list" id="channels-list">
+        <!-- Channels generated by JS -->
+      </div>
+    </aside>
+
+  </div>
+
+<script>
+const ALL_CHANNELS = [
+  {
+    "name": "beIN Sports",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/FIFAWorldCup.m3u8",
+    "logo": "https://i.postimg.cc/wvqNnDgn/logo-(1).png"
+  },
+  {
+    "name": "beIN Sports 1",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/1001TV.m3u8",
+    "logo": "https://i.postimg.cc/HnS96BM6/1.png"
+  },
+  {
+    "name": "beIN Sports 2",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/FIFA.m3u8",
+    "logo": "https://i.postimg.cc/hjc8gHbd/2.png"
+  },
+  {
+    "name": "TVK",
+    "url": "https://live.kh.malimarcdn.com/live/tvk.stream/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/xds5mfzX/kkkk.png"
+  },
+  {
+    "name": "TVK 2",
+    "url": "https://live.kh.malimarcdn.com/live/tvk2.stream/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/9FWD6GSM/2222.png"
+  },
+  {
+    "name": "BTV",
+    "url": "https://live.pdtvhd.com/live/streams/btv.m3u8",
+    "logo": "https://i.postimg.cc/mrt0X6hX/BTV.png"
+  },
+  {
+    "name": "Bayon",
+    "url": "https://live.pdtvhd.com/live/streams/bayon.m3u8",
+    "logo": "https://i.postimg.cc/9MP1JGP6/BAYON-TV-LOGO.png"
+  },
+  {
+    "name": "CTN",
+    "url": "https://live.pdtvhd.com/live/streams/ctn.m3u8",
+    "logo": "https://i.imgur.com/r523kOq.png"
+  },
+  {
+    "name": "CNC",
+    "url": "https://live.pdtvhd.com/live/streams/cnc.m3u8",
+    "logo": "https://i.postimg.cc/3Nd17P5P/cnc.jpg"
+  },
+  {
+    "name": "MyTV",
+    "url": "https://live.pdtvhd.com/live/streams/mytv.m3u8",
+    "logo": "https://i.postimg.cc/Nj76hg2h/13-400-import.png"
+  },
+  {
+    "name": "Town HD",
+    "url": "https://restream.dtvhd.com/memfs/2952be40-51cc-4366-ac15-28a438e3e7c5.m3u8",
+    "logo": "https://i.postimg.cc/2yhLkdGT/c312928b2c77-640-360.png"
+  },
+  {
+    "name": "ITV",
+    "url": "https://server.dtvhd.com/memfs/86546a28-c817-429e-a9d6-77936bc1e5ba.m3u8",
+    "logo": "https://i.postimg.cc/MT8Skyc6/I.png"
+  },
+  {
+    "name": "Apsara",
+    "url": "https://server.dtvhd.com/memfs/7d0ed32f-fb50-4636-b990-0cc1211c073c.m3u8",
+    "logo": "https://i.imgur.com/9wJe71I.png"
+  },
+  {
+    "name": "TV5",
+    "url": "https://server.dtvhd.com/memfs/66558798-cda3-4c73-b884-3c68da473c35.m3u8",
+    "logo": "https://i.imgur.com/iMZLyoX.png"
+  },
+  {
+    "name": "CTV8",
+    "url": "https://server.dtvhd.com/memfs/92d5968d-1b58-486d-a1ba-7b5a3f21c16c.m3u8",
+    "logo": "https://i.imgur.com/yrdr4Po.png"
+  },
+  {
+    "name": "CTV9",
+    "url": "https://cdn.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8",
+    "logo": "https://i.postimg.cc/SQCbRw14/CTV9-logo.png"
+  },
+  {
+    "name": "SEATV",
+    "url": "https://seatv.netlinkbroadcaster.com/hls/test.m3u8",
+    "logo": "https://i.postimg.cc/Y9wz1SP4/SEATV.png"
+  },
+  {
+    "name": "MSJ TV",
+    "url": "https://live.dtvhd.com/LiveApp/streams/MSJTV_hd_playlist.m3u8",
+    "logo": "https://i.postimg.cc/vTZ9zxtW/Tilsl-GU.png"
+  },
+  {
+    "name": "NTV",
+    "url": "https://live.dtvhd.com/LiveApp/streams/NTVHDA.Dtvhd.com.m3u8",
+    "logo": "https://i.postimg.cc/DwGTZj30/NTV.png"
+  },
+  {
+    "name": "MoINFO",
+    "url": "https://stream.pdtvhd.com/live/streams/MINISTRY.m3u8",
+    "logo": "https://i.postimg.cc/m2cVfK7h/Mo-INFO.png"
+  },
+  {
+    "name": "MOI TV",
+    "url": "https://restream.dtvhd.com/memfs/7a8a600e-5fb0-47a5-92cf-881e198e05a0.m3u8",
+    "logo": "https://i.postimg.cc/G28Jwyyp/MOI-TV.png"
+  },
+  {
+    "name": "ABC Cambodia",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/abccambodia_khmer_etv.playlist.m3u8",
+    "logo": "https://i.postimg.cc/qMvkwxVy/photo-2024-06-03-07-51-59.png"
+  },
+  {
+    "name": "Khmer TV",
+    "url": "https://livefta.malimarcdn.com/ftaedge00/khmertv2020.stream/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/mDjv1Krj/1.png"
+  },
+  {
+    "name": "SHS TV",
+    "url": "https://live.happywatch99.com/shshdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
+    "logo": "https://i.postimg.cc/DZ9F36FV/14.png"
+  },
+  {
+    "name": "CHAMBER TV",
+    "url": "https://live.happywatch99.com/ccochdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
+    "logo": "https://i.postimg.cc/9Qd25Zg6/13.png"
+  },
+  {
+    "name": "PP Digital TV",
+    "url": "https://live.happywatch99.com/ppdhdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
+    "logo": "https://i.postimg.cc/1544QCDb/12.png"
+  },
+  {
+    "name": "CA TV",
+    "url": "https://live.happywatch99.com/kaahdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
+    "logo": "https://i.postimg.cc/1XQTKjsZ/15.png"
+  },
+  {
+    "name": "Fresh News",
+    "url": "https://restream.dtvhd.com/memfs/2e82fb81-bb5b-41d0-93c4-09af963d649e.m3u8",
+    "logo": "https://i.postimg.cc/6QqYthbL/unnamed.png"
+  },
+  {
+    "name": "EAC News",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/Eacnews.m3u8",
+    "logo": "https://i.postimg.cc/sXyx5nFy/5.png"
+  },
+  {
+    "name": "Wiki TV",
+    "url": "https://stream.wikitv.asia/live/ngrp:myStream_all/playlist.m3u8",
+    "logo": "https://i.postimg.cc/sgk4CRWN/unnamed-(1).png"
+  },
+  {
+    "name": "EBC Education",
+    "url": "https://restream.pdtvhd.com/memfs/5dc47eab-3fd3-4ad2-a35a-89581a2a7228.m3u8",
+    "logo": "https://i.postimg.cc/YqLRBnzf/New-Project.png"
+  },
+  {
+    "name": "Netflix KH",
+    "url": "https://live.dtvhd.com/live/streams/Netflix.Dtvhd.com.m3u8",
+    "logo": "https://i.postimg.cc/sD0mjNqj/16.png"
+  },
+  {
+    "name": "Top Music",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8",
+    "logo": "https://i.postimg.cc/L81tH6zH/unnamed.png"
+  },
+  {
+    "name": "Khmer Dub",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8",
+    "logo": "https://i.postimg.cc/MKkR9JCD/17.png"
+  },
+  {
+    "name": "TVB",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/TVBHD.m3u8",
+    "logo": "https://i.postimg.cc/1z4f9Wxr/18.png"
+  },
+  {
+    "name": "Sastra Film",
+    "url": "https://cdn.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8",
+    "logo": "https://i.postimg.cc/L8Q80zJw/unnamed.png"
+  },
+  {
+    "name": "Comedy",
+    "url": "https://live.dtvhd.com/live/streams/CanDYHD.Dtvhd.com.m3u8",
+    "logo": "https://i.postimg.cc/0yMnH1Zm/9.png"
+  },
+  {
+    "name": "Chinese Film",
+    "url": "https://live-evg19.tv360.metfone.com.kh/hls/hls-cambodia/playlist.m3u8",
+    "logo": "https://i.postimg.cc/7hnbmhJs/14.png"
+  },
+  {
+    "name": "A24",
+    "url": "https://live-evg3.tv360.metfone.com.kh/live_hq/13_metfone_film/chunks.m3u8",
+    "logo": "https://i.postimg.cc/SNnJcTTP/8.png"
+  },
+  {
+    "name": "DTH FILM1",
+    "url": "https://restream.pdtvhd.com/memfs/90893a52-6e2f-4e93-895e-edc1c7946b5c.m3u8",
+    "logo": "https://i.postimg.cc/cJBQPkN5/11.png"
+  },
+  {
+    "name": "Netlink",
+    "url": "https://netlink.netlinkbroadcaster.com/hls/test.m3u8",
+    "logo": "https://i.postimg.cc/0NMTfmRP/9.png"
+  },
+  {
+    "name": "We6",
+    "url": "https://live.pdtvhd.com/live/streams/we6.m3u8",
+    "logo": "https://i.postimg.cc/Fzr77hr3/w6.png"
+  },
+  {
+    "name": "ARDB TV",
+    "url": "https://ardbtv.ardb.com.kh:8443/tv-live/tv-online_1080p.m3u8",
+    "logo": "https://i.postimg.cc/vTyPFx1b/4.png"
+  },
+  {
+    "name": "SERC",
+    "url": "https://live.dtvhd.com/live/streams/SERC.m3u8",
+    "logo": "https://i.postimg.cc/sx6Td0kG/Sercdigital-HD.png"
+  },
+  {
+    "name": "Sbm News",
+    "url": "https://restream.pdtvhd.com/memfs/87527b47-c03d-4e5c-a61f-33e47c8a99df.m3u8",
+    "logo": "https://i.postimg.cc/JnfKHgwq/New-Project.png"
+  },
+  {
+    "name": "KPS99TV",
+    "url": "https://restream.pdtvhd.com/memfs/42e9e6bf-80b9-46c2-b59b-d6b501d82918.m3u8",
+    "logo": "https://i.postimg.cc/RVQ462wf/6.png"
+  },
+  {
+    "name": "Chinese Drama",
+    "url": "https://live.dtvhd.com/live/streams/ChineseDrama.m3u8",
+    "logo": "https://i.postimg.cc/m2sJhzHn/Chinese-Drama.png"
+  },
+  {
+    "name": "Korean Drama",
+    "url": "https://live.dtvhd.com/live/streams/KoreanDrama.m3u8",
+    "logo": "https://i.postimg.cc/wB7bnDCc/Korean-Drama.png"
+  },
+  {
+    "name": "Kpop Mix",
+    "url": "https://restream.pdtvhd.com/memfs/13796778-949e-4628-b63b-e50c2bbeb6a6.m3u8",
+    "logo": "https://i.postimg.cc/3RfM3BTm/5.png"
+  },
+  {
+    "name": "Kpop Play",
+    "url": "https://restream.pdtvhd.com/memfs/003aaadb-6919-4654-9982-29292642d9d8.m3u8",
+    "logo": "https://i.postimg.cc/wjjhmQ86/3.png"
+  },
+  {
+    "name": "KPop",
+    "url": "https://restream.pdtvhd.com/memfs/b6ff2d09-e470-438f-b2e3-b96d1e39d7fc.m3u8",
+    "logo": "https://i.postimg.cc/d00SbYVk/B7ILXMc.png"
+  },
+  {
+    "name": "Cartoon Network",
+    "url": "https://live.pdtvhd.com/live/streams/cartoonnetwork.m3u8",
+    "logo": "https://i.postimg.cc/8kjy9vZH/12.png"
+  },
+  {
+    "name": "ZooMoo Kids",
+    "url": "https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8",
+    "logo": "https://i.postimg.cc/FHb38Cyy/2.png"
+  },
+  {
+    "name": "Wild Earth",
+    "url": "https://restream.pdtvhd.com/memfs/9d8ab217-94af-467e-9e52-cdc125b99ccd.m3u8",
+    "logo": "https://i.postimg.cc/gjv3pgCs/3.png"
+  },
+  {
+    "name": "NAT GEO",
+    "url": "https://live.dtvhd.com/LiveApp/streams/lovenature.m3u8",
+    "logo": "https://i.postimg.cc/C5NdJ9T0/4.png"
+  },
+  {
+    "name": "ONE",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/ONEChampionship.m3u8",
+    "logo": "https://i.postimg.cc/Vvt8ZbDM/ONE.png"
+  },
+  {
+    "name": "Astro",
+    "url": "https://live.pdtvhd.com/live/streams/astro.m3u8",
+    "logo": "https://i.postimg.cc/mgXJ3QH7/New-Project.png"
+  },
+  {
+    "name": "PREMIER",
+    "url": "https://restream.dtvhd.com/memfs/94e924cf-f644-4f56-b5f6-fd35e0c0252c.m3u8",
+    "logo": "https://i.postimg.cc/k5qGvTwG/New-Project.png"
+  },
+  {
+    "name": "Premier League",
+    "url": "https://live.dtvhd.com/live/streams/PremierLeague.m3u8",
+    "logo": "https://i.postimg.cc/Jz3rz7hy/Premier-League.png"
+  },
+  {
+    "name": "Sky Sport",
+    "url": "https://restream.pdtvhd.com/memfs/191b4b12-fa6b-4507-93d9-2b1dac47efc4.m3u8",
+    "logo": "https://i.postimg.cc/YCgBHY0y/5.png"
+  },
+  {
+    "name": "Skysportfootball",
+    "url": "https://restream.pdtvhd.com/memfs/2bcd84f9-2987-4fee-9eb8-a1b36bfee21b.m3u8",
+    "logo": "https://i.postimg.cc/8CBGBTfs/skysportfootball.png"
+  },
+  {
+    "name": "laliga  Sport",
+    "url": "https://restream.pdtvhd.com/memfs/a2e31d6c-c858-46c4-a3e1-e5bc2844bcdf.m3u8",
+    "logo": "https://i.postimg.cc/Twpk296k/laliga.png"
+  },
+  {
+    "name": "beIN Sports 1",
+    "url": "https://restream.dtvhd.com/memfs/ad583f18-1ed1-4c0f-9a11-47f54622d874.m3u8",
+    "logo": "https://i.postimg.cc/2SHcg5Fd/6.png"
+  },
+  {
+    "name": "beIN SPORTS 8",
+    "url": "https://restream.pdtvhd.com/memfs/98e87097-8358-4fcd-af62-2c22477898e1.m3u8",
+    "logo": "https://i.postimg.cc/MGL1jmsD/be-IN-SPORTS-8-PREMIUM.png"
+  },
+  {
+    "name": "BeiN Sports Xtra",
+    "url": "https://restream.dtvhd.com/memfs/45601845-15bd-42c6-b071-4612ba2d788e.m3u8",
+    "logo": "https://i.postimg.cc/FHDsdJJX/Bei-N-Sports-Xtra.png"
+  },
+  {
+    "name": "TVRI Sport",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8",
+    "logo": "https://i.postimg.cc/9MjfQJwF/TVRI-Sport.png"
+  },
+  {
+    "name": "TSport",
+    "url": "https://live.dtvhd.com/LiveApp/streams/tsport.m3u8",
+    "logo": "https://i.postimg.cc/NfLQYWCp/TSport.png"
+  },
+  {
+    "name": "TyC Sports",
+    "url": "https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8",
+    "logo": "https://i.postimg.cc/XqThxgHf/Ty-C-Sports.png"
+  },
+  {
+    "name": "Redbull",
+    "url": "https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8",
+    "logo": "https://i.postimg.cc/X7HBDbP7/Redbull.png"
+  },
+  {
+    "name": "HBO",
+    "url": "https://restream.pdtvhd.com/memfs/89189d1c-1713-4190-9730-f47473c147db.m3u8",
+    "logo": "https://i.postimg.cc/R0wq0jFR/HBO.png"
+  },
+  {
+    "name": "HBO1",
+    "url": "https://restream.pdtvhd.com/memfs/70f44282-1a31-4d2a-8af9-50ef15ce2e58.m3u8",
+    "logo": "https://i.postimg.cc/8zMTdLSN/HBO1.png"
+  },
+  {
+    "name": "NETFLIX",
+    "url": "https://restream.dtvhd.com/memfs/2286d0b4-65b9-497e-9130-0bc43c149c4c.m3u8",
+    "logo": "https://i.postimg.cc/SQnR22JQ/Netflix-N.png"
+  },
+  {
+    "name": "History",
+    "url": "https://server.dtvhd.com/memfs/10a390b8-be4c-4d95-a0c3-06bdf70b0193.m3u8",
+    "logo": "https://i.postimg.cc/xdsv1SB3/History.png"
+  },
+  {
+    "name": "AXN MOVIE",
+    "url": "https://live.pdtvhd.com/live/streams/axnmovie.m3u8",
+    "logo": "https://i.postimg.cc/rw6bT7rK/AXN-MOVIE.png"
+  },
+  {
+    "name": "Star Movies",
+    "url": "https://live.dtvhd.com/LiveApp/streams/starmovies.m3u8",
+    "logo": "https://i.postimg.cc/pdnWpf6Z/Star-Movies.png"
+  },
+  {
+    "name": "CinemaHD1",
+    "url": "https://live.pdtvhd.com/live/streams/cinemaworld1.m3u8",
+    "logo": "https://i.postimg.cc/Fs591CtG/Cinema-HD.png"
+  },
+  {
+    "name": "CinemaHD2",
+    "url": "https://live.pdtvhd.com/live/streams/cinemaworld2.m3u8",
+    "logo": "https://i.postimg.cc/Fs591CtG/Cinema-HD.png"
+  },
+  {
+    "name": "lotus",
+    "url": "https://live.pdtvhd.com/live/streams/lotus.m3u8",
+    "logo": "https://i.postimg.cc/V6qKgN6k/lotus.png"
+  },
+  {
+    "name": "Rock action",
+    "url": "https://live.pdtvhd.com/live/streams/rockaction.m3u8",
+    "logo": "https://i.postimg.cc/Wz2c6C23/Rock-action.png"
+  },
+  {
+    "name": "Rock Entertainment",
+    "url": "https://live.pdtvhd.com/live/streams/rockentertainment.m3u8",
+    "logo": "https://i.postimg.cc/N0m0NhwG/Rock-Entertainment.png"
+  },
+  {
+    "name": "Animax Asia",
+    "url": "https://live.pdtvhd.com/live/streams/animaxasia.m3u8",
+    "logo": "https://i.postimg.cc/Y90L04BQ/animax.png"
+  },
+  {
+    "name": "News Asia",
+    "url": "https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8",
+    "logo": "https://i.postimg.cc/fWJ80ZsD/unnamed.png"
+  },
+  {
+    "name": "CNN",
+    "url": "https://turnerlive.warnermediacdn.com/hls/live/586495/cnngo/cnn_slate/VIDEO_0_3564000.m3u8",
+    "logo": "https://i.postimg.cc/HncJBrLy/images-1-removebg-preview.png"
+  },
+  {
+    "name": "Sky News",
+    "url": "https://linear417-gb-hls1-prd-ak.cdn.skycdp.com/100e/Content/HLS_001_1080_30/Live/channel(skynews)/index_1080-30.m3u8",
+    "logo": "https://i.postimg.cc/yYTK2VSr/6.png"
+  },
+  {
+    "name": "Fox News",
+    "url": "https://247preview.foxnews.com/hls/live/2020027/fncv3preview/primary.m3u8",
+    "logo": "https://i.postimg.cc/gJMk9m7S/3.png"
+  },
+  {
+    "name": "NHK World",
+    "url": "https://media-tyo.hls.nhkworld.jp/hls/w/live/master.m3u8",
+    "logo": "https://i.postimg.cc/qvdr5NRJ/4.png"
+  },
+  {
+    "name": "City News",
+    "url": "https://citynewsregional.akamaized.net/hls/live/1024052/Regional_Live_7/Video-1Mbps.m3u8",
+    "logo": "https://i.postimg.cc/mgq55qVn/7.png"
+  },
+  {
+    "name": "Al Jazeera",
+    "url": "https://live-hls-web-aje-gcp.thehlive.com/AJE/03.m3u8",
+    "logo": "https://i.postimg.cc/3r4HrX0T/free-aljazeera-logo-icon-svg-download-png-461765.webp"
+  },
+  {
+    "name": "NBC 5",
+    "url": "https://d1bl6tskrpq9ze.cloudfront.net/hls/master.m3u8?ads.xumo_channelId=99984003",
+    "logo": "https://i.postimg.cc/hPXRj9J1/NBC-5-removebg-preview.png"
+  },
+  {
+    "name": "CGTN",
+    "url": "https://amg00405-rakutentv-cgtn-rakuten-i9tar.amagi.tv/master.m3u8",
+    "logo": "https://i.postimg.cc/1zn8rgY5/images-2-removebg-preview.png"
+  },
+  {
+    "name": "TVRI World",
+    "url": "https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8",
+    "logo": "https://i.postimg.cc/d1hjdtG8/channels4-profile-(1).jpg"
+  },
+  {
+    "name": "RT News",
+    "url": "https://rt-glb.rttv.com/live/rtnews/playlist_4500Kb.m3u8",
+    "logo": "https://i.postimg.cc/cHRPpmbq/Russia-today-logo-svg.png"
+  },
+  {
+    "name": "TRT WORLD",
+    "url": "https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8",
+    "logo": "https://i.postimg.cc/T3T1F779/TRT-World-Radio-logo-svg.png"
+  },
+  {
+    "name": "DW NEWS",
+    "url": "https://dwamdstream102.akamaized.net/hls/live/2015525-b/dwstream102/stream05/streamPlaylist.m3u8",
+    "logo": "https://i.postimg.cc/MT2D8JCT/8-removebg-preview.png"
+  },
+  {
+    "name": "TV5 Monde",
+    "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(style1)/variant.m3u8",
+    "logo": "https://i.postimg.cc/8Cqvrd4m/mobile-app-icon-new.webp"
+  },
+  {
+    "name": "CCTV Plus",
+    "url": "https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8",
+    "logo": "https://i.postimg.cc/9F3xjZj4/7.png"
+  },
+  {
+    "name": "CNBC",
+    "url": "https://liveh34.vtvprime.vn/hls/CNBC/03.m3u8",
+    "logo": "https://i.postimg.cc/HsBTNpqj/png-clipart-cnbc-logo-of-nbc-television-others-miscellaneous-television-removebg-preview.png"
+  },
+  {
+    "name": "France 24",
+    "url": "https://live-evg8.tv360.metfone.com.kh/manifest/France24-sd/playlist_480p1p1.m3u8",
+    "logo": "https://i.postimg.cc/Bvtbp8bz/images-(1).png"
+  },
+  {
+    "name": "CineSony",
+    "url": "https://a-cdn.klowdtv.com/live1/cine_720p/chunks.m3u8",
+    "logo": "https://i.postimg.cc/wMKw6k85/b-ZWo-DTg.png"
+  },
+  {
+    "name": "ATVClassicMovies",
+    "url": "https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8",
+    "logo": "https://i.postimg.cc/ZKnWbzHN/30atvclassicmovies-u.png"
+  },
+  {
+    "name": "CCTV1",
+    "url": "https://restream.pdtvhd.com/memfs/f616af5a-d90d-413c-bc00-1141a6af8fdf.m3u8",
+    "logo": "https://i.postimg.cc/hGGV2QJ8/cctv1.png"
+  },
+  {
+    "name": "CCTV2",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv2.m3u8",
+    "logo": "https://i.postimg.cc/wMP69HKn/CCTV2.png"
+  },
+  {
+    "name": "CCTV4",
+    "url": "https://restream.pdtvhd.com/memfs/ed8db5b8-10fe-4296-902f-6ce4eba9c64f.m3u8",
+    "logo": "https://i.postimg.cc/QdcXZRfM/CCTV4.png"
+  },
+  {
+    "name": "CCTV6",
+    "url": "https://restream.pdtvhd.com/memfs/83ac3f7b-020b-4fe2-b95f-d263f0164334.m3u8",
+    "logo": "https://i.postimg.cc/fRzdbSf2/6.png.png"
+  },
+  {
+    "name": "CCTV7",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv7.m3u8",
+    "logo": "https://i.postimg.cc/k5cqBW3C/CCTV7.png"
+  },
+  {
+    "name": "CCTV8",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv8.m3u8",
+    "logo": "https://i.postimg.cc/m2wcK2GW/8.png.png"
+  },
+  {
+    "name": "CCTV9",
+    "url": "https://restream.pdtvhd.com/memfs/e101e570-a125-4345-a010-22a35a39c71e.m3u8",
+    "logo": "https://i.postimg.cc/dVNhtH13/9.png.png"
+  },
+  {
+    "name": "CCTV10",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv10.m3u8",
+    "logo": "https://i.postimg.cc/T1ZXZ9mN/CCTV10.png"
+  },
+  {
+    "name": "CCTV11",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv11.m3u8",
+    "logo": "https://i.postimg.cc/R0Mz5q3Y/11.png"
+  },
+  {
+    "name": "CCTV12",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv12.m3u8",
+    "logo": "https://i.postimg.cc/ydx4x5yL/12.png"
+  },
+  {
+    "name": "CCTV13",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv13.m3u8",
+    "logo": "https://i.postimg.cc/wT6M58RX/13.png"
+  },
+  {
+    "name": "CCTV14",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv14.m3u8",
+    "logo": "https://i.postimg.cc/c6qVDJyk/14.png"
+  },
+  {
+    "name": "CCTV15",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv15.m3u8",
+    "logo": "https://i.postimg.cc/v8pTRLQw/15.png"
+  },
+  {
+    "name": "CCTV16",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv16.m3u8",
+    "logo": "https://i.postimg.cc/rpWqXQtd/16.png"
+  },
+  {
+    "name": "CCTV17",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv17.m3u8",
+    "logo": "https://i.postimg.cc/qRx0gqLX/17.png"
+  },
+  {
+    "name": "安徽卫视",
+    "url": "https://restream.pdtvhd.com/memfs/d708f434-d0c7-47aa-a1e5-772c430dc096.m3u8",
+    "logo": "https://i.postimg.cc/Xq0P7V0s/an-hui-wei-shi.png"
+  },
+  {
+    "name": "重庆卫视",
+    "url": "https://restream.pdtvhd.com/memfs/0dd83d9b-19fe-4eef-a046-69b56018ff26.m3u8",
+    "logo": "https://i.postimg.cc/Z5y6j6d1/chong-qing-wei-shi.png"
+  },
+  {
+    "name": "贵州卫视",
+    "url": "https://restream.pdtvhd.com/memfs/2462627a-7291-48d8-bf59-64ef1220d6e5.m3u8",
+    "logo": "https://i.postimg.cc/SsQ209nf/gui-zhou-wei-shi.png"
+  },
+  {
+    "name": "甘肃卫视",
+    "url": "https://restream.pdtvhd.com/memfs/72c4e783-731e-4a2d-955b-b02fc2b59b32.m3u8",
+    "logo": "https://i.postimg.cc/ZqHnLqw6/gan-su-wei-shi.png"
+  },
+  {
+    "name": "湖北卫视",
+    "url": "https://restream.pdtvhd.com/memfs/f6d29cbc-8d99-498d-ae7b-53412c38c53e.m3u8",
+    "logo": "https://i.postimg.cc/HkCLDMKJ/hu-bei-wei-shi.png"
+  },
+  {
+    "name": "河北卫视",
+    "url": "https://restream.pdtvhd.com/memfs/a1823320-774d-49f2-be5b-e166532f065e.m3u8",
+    "logo": "https://i.postimg.cc/6pwGVFBZ/he-bei-wei-shi.png"
+  },
+  {
+    "name": "广西卫视",
+    "url": "https://restream.pdtvhd.com/memfs/8c54d323-6807-4925-9fac-d60dc533f8df.m3u8",
+    "logo": "https://i.postimg.cc/PrHq0Z0f/guang-xi-wei-shi.png"
+  },
+  {
+    "name": "东方卫视",
+    "url": "https://restream.pdtvhd.com/memfs/c3c500dd-3e83-475f-b18f-9aa29718e177.m3u8",
+    "logo": "https://i.postimg.cc/8PwT3Yhx/dong-fang-wei-shi.png"
+  },
+  {
+    "name": "BBS TV",
+    "url": "https://restream.pdtvhd.com/memfs/5c7a14f8-7f96-4616-9243-a6543fb6c7f7.m3u8",
+    "logo": "https://i.postimg.cc/NjWSP8PS/BBS-TV.png"
+  },
+  {
+    "name": "TBS TV",
+    "url": "https://cdntv.tbs.seoul.kr/tbs/tbs_tv_web.smil/playlist.m3u8",
+    "logo": "https://i.postimg.cc/W3rrjZjb/TBS.png"
+  },
+  {
+    "name": "NBS",
+    "url": "https://media.joycorp.co.kr:4443/live/ngrp:live_all/chunklist_w1643157688_b1349152.m3u8",
+    "logo": "https://i.postimg.cc/QtnPLR8F/NBS.png"
+  },
+  {
+    "name": "EBS 1TV",
+    "url": "https://ebsonair.ebs.co.kr/ebs1familypc/familypc1m/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/N0PqYybQ/EBS-1TV.png"
+  },
+  {
+    "name": "EBS 2TV",
+    "url": "https://ebsonair.ebs.co.kr/ebs2familypc/familypc1m/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/NFjHXzmX/EBS-2TV.png"
+  },
+  {
+    "name": "EBSEnglish",
+    "url": "https://ebsonair.ebs.co.kr/plus3familypc/familypc1m/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/c48JzWxK/EBSEnglish.png"
+  },
+  {
+    "name": "EBSPlus1",
+    "url": "https://ebsonair.ebs.co.kr/plus1familypc/familypc1m/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/V6CCWCHh/EBSPlus1.png"
+  },
+  {
+    "name": "EBSPlus2",
+    "url": "https://ebsonair.ebs.co.kr/plus2familypc/familypc1m/chunklist.m3u8",
+    "logo": "https://i.postimg.cc/XJfvvcPn/EBSPlus2.png"
+  },
+  {
+    "name": "OUN",
+    "url": "https://restream.pdtvhd.com/memfs/c2fc842e-1c95-406c-bada-d24fd843cc73.m3u8",
+    "logo": "https://i.postimg.cc/KzJdQ1kP/OUN.png"
+  },
+  {
+    "name": "HTVKey",
+    "url": "https://liveh12.vtvprime.vn/hls/HTVKey/index.m3u8",
+    "logo": "https://i.postimg.cc/ZKBM8jr2/HTVKey.png"
+  },
+  {
+    "name": "DongNaiTV2",
+    "url": "https://restream.pdtvhd.com/memfs/5e52bf3f-1809-4bc7-8ee6-fa745e8cc060.m3u8",
+    "logo": "https://i.postimg.cc/RZqK6bK1/Dong-Nai-TV2.png"
+  },
+  {
+    "name": "HTV4",
+    "url": "https://liveh12.vtvprime.vn/hls/HTVKey/index.m3u8",
+    "logo": "https://i.postimg.cc/PxJBBHw5/Logo-HTV4.png"
+  },
+  {
+    "name": "CaoBangTV",
+    "url": "https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist_w600847222_b1384000.m3u8",
+    "logo": "https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png"
+  },
+  {
+    "name": "DaNangTV1",
+    "url": "https://restream.pdtvhd.com/memfs/8d9dd355-c095-46e8-8e5a-fcddddc0bd16.m3u8",
+    "logo": "https://i.postimg.cc/mkvkP8sy/Da-Nang-TV1.png"
+  },
+  {
+    "name": "DaNangTV2",
+    "url": "https://restream.pdtvhd.com/memfs/6dbaf1ae-aac5-4682-a2c1-bd08295df8bb.m3u8",
+    "logo": "https://i.postimg.cc/gJqWWpzS/Da-Nang-TV2.png"
+  },
+  {
+    "name": "DienBienTV",
+    "url": "https://liveh34.vtvprime.vn/hls/DONGTHAPTV/03.m3u8",
+    "logo": "https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png"
+  },
+  {
+    "name": "DongThapTV",
+    "url": "https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8",
+    "logo": "https://i.postimg.cc/0NHzgpNd/Dong-Thap-TV.png"
+  },
+  {
+    "name": "HanoiTV1",
+    "url": "https://restream.pdtvhd.com/memfs/a033568e-f967-4d94-8f98-00774bd93e8b.m3u8",
+    "logo": "https://i.postimg.cc/BbZ8gMCR/Je3K25E.png"
+  },
+  {
+    "name": "HanoiTV2",
+    "url": "https://liveh34.vtvprime.vn/hls/DONGTHAPTV/index.m3u8",
+    "logo": "https://i.postimg.cc/BbwvCst9/szivqh2.png"
+  }
+];
+
+const CAT_LABELS = {
+  khmer: 'Cambodian', sports: 'Sports', news: 'News',
+  movies: 'Movies', chinese: 'Chinese', korean: 'Korean',
+  vietnamese: 'Vietnamese', kids: 'Kids', music: 'Music'
+};
+
+let hls = null;
+let activeUrl = null;
+let currentCat = 'all';
+let searchQuery = '';
+
+window.addEventListener('DOMContentLoaded', () => {
+  // Keyword-based category assignment for original data
+  ALL_CHANNELS.forEach(ch => {
+    if (!ch.cat) {
+      const lower = ch.name.toLowerCase();
+      if (lower.includes('sport') || lower.includes('bein') || lower.includes('wwe') || lower.includes('golf') || lower.includes('tennis')) ch.cat = 'sports';
+      else if (lower.includes('news') || lower.includes('cnn') || lower.includes('bbc') || lower.includes('bloomberg')) ch.cat = 'news';
+      else if (lower.includes('movie') || lower.includes('film') || lower.includes('cinema') || lower.includes('hbo') || lower.includes('axn') || lower.includes('fox')) ch.cat = 'movies';
+      else if (lower.includes('kid') || lower.includes('cartoon') || lower.includes('disney') || lower.includes('nick')) ch.cat = 'kids';
+      else if (lower.includes('music') || lower.includes('mtv')) ch.cat = 'music';
+      else if (lower.includes('cctv') || lower.includes('china')) ch.cat = 'chinese';
+      else if (lower.includes('kpop') || lower.includes('sbs') || lower.includes('kbs') || lower.includes('mbc')) ch.cat = 'korean';
+      else if (lower.includes('vtv') || lower.includes('viet')) ch.cat = 'vietnamese';
+      else ch.cat = 'khmer'; 
+    }
+  });
+  renderTabs();
+  renderList();
+});
+
+// ─── UI IDLE FADE LOGIC ───
+let idleTimeout = null;
+const uiLayer = document.getElementById('ui-layer');
+
+function resetIdleTimer() {
+  uiLayer.classList.remove('idle');
+  uiLayer.classList.add('active');
+  clearTimeout(idleTimeout);
+  
+  idleTimeout = setTimeout(() => {
+    if (activeUrl) {
+      uiLayer.classList.remove('active');
+      uiLayer.classList.add('idle');
+      document.getElementById('playlist-sidebar').classList.remove('open');
+    }
+  }, 3500);
+}
+
+// Event listeners
+window.addEventListener('mousemove', resetIdleTimer);
+window.addEventListener('touchstart', resetIdleTimer);
+window.addEventListener('keydown', resetIdleTimer);
+
+window.addEventListener('click', (e) => {
+  // If click is outside the interactive UI elements (i.e. on the video player)
+  if (!e.target.closest('.top-bar') && !e.target.closest('#playlist-sidebar')) {
+    // If the UI is currently awake, immediately hide it
+    if (uiLayer.classList.contains('active')) {
+      uiLayer.classList.remove('active');
+      uiLayer.classList.add('idle');
+      document.getElementById('playlist-sidebar').classList.remove('open');
+      clearTimeout(idleTimeout);
+    } else {
+      // If the UI is hidden, clicking the video wakes it up
+      resetIdleTimer();
+    }
+  } else {
+    // Clicked on the UI itself, keep awake
+    resetIdleTimer();
+  }
+});
+
+// ─── PLAYLIST TOGGLE ───
+function togglePlaylist() {
+  const sidebar = document.getElementById('playlist-sidebar');
+  sidebar.classList.toggle('open');
+  resetIdleTimer();
+}
+
+// ─── RENDER TABS ───
+function renderTabs() {
+  const tabsCont = document.getElementById('cat-tabs');
+  let cats = new Set();
+  ALL_CHANNELS.forEach(ch => cats.add(ch.cat));
+  
+  let html = `<button class="cat-tab ${currentCat === 'all' ? 'active':''}" onclick="setCat('all', event)">All</button>`;
+  for(let c of cats) {
+    const label = CAT_LABELS[c] || c;
+    html += `<button class="cat-tab ${currentCat === c ? 'active':''}" onclick="setCat('${c}', event)">${label}</button>`;
+  }
+  tabsCont.innerHTML = html;
+}
+
+function setCat(cat, e) {
+  if (e) e.stopPropagation();
+  currentCat = cat;
+  renderTabs();
+  renderList();
+}
+
+// ─── RENDER LIST ───
+document.getElementById('search').addEventListener('input', (e) => {
+  searchQuery = e.target.value.toLowerCase();
+  renderList();
+});
+
+function renderList() {
+  const listCont = document.getElementById('channels-list');
+  let filtered = ALL_CHANNELS;
+  
+  if (currentCat !== 'all') {
+    filtered = filtered.filter(ch => ch.cat === currentCat);
+  }
+  
+  if (searchQuery) {
+    filtered = filtered.filter(ch => 
+      ch.name.toLowerCase().includes(searchQuery) || 
+      (CAT_LABELS[ch.cat]||'').toLowerCase().includes(searchQuery)
+    );
+  }
+  
+  if (filtered.length === 0) {
+    listCont.innerHTML = '<div style="color:var(--muted); text-align:center; padding: 20px;">No channels found.</div>';
+    return;
+  }
+  
+  listCont.innerHTML = filtered.map(ch => {
+    const isActive = ch.url === activeUrl;
+    const catName = CAT_LABELS[ch.cat] || ch.cat;
+    const idStr = btoa(unescape(encodeURIComponent(ch.url))).replace(/[/+=]/g, '');
+    
+    return `
+      <div class="ch-item card-${idStr} ${isActive ? 'active' : ''}" onclick="playChannel('${encodeURIComponent(JSON.stringify(ch))}')">
+        <div class="ch-item-logo">
+          <img src="${ch.logo}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' viewBox=\'0 0 40 40\'><rect fill=\'transparent\' width=\'40\' height=\'40\' rx=\'6\'/><text y=\'26\' x=\'20\' text-anchor=\'middle\' fill=\'%238c9baf\' font-size=\'18\'>📺</text></svg>'">
+        </div>
+        <div class="ch-item-info">
+          <div class="ch-item-name">${ch.name}</div>
+          <div class="ch-item-cat">${catName}</div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+// ─── PLAYBACK ───
+function playChannel(chJsonStr) {
+  const ch = JSON.parse(decodeURIComponent(chJsonStr));
+  activeUrl = ch.url;
+  
+  document.getElementById('placeholder').classList.add('hidden');
+  document.getElementById('now-title').textContent = ch.name;
+  document.getElementById('now-cat').textContent = CAT_LABELS[ch.cat] || ch.cat;
+  document.title = `${ch.name} · SPHDTV`;
+  
+  document.querySelectorAll('.ch-item').forEach(el => el.classList.remove('active'));
+  const idStr = btoa(unescape(encodeURIComponent(activeUrl))).replace(/[/+=]/g, '');
+  document.querySelectorAll(`.card-${idStr}`).forEach(el => el.classList.add('active'));
+  
+  document.getElementById('playlist-sidebar').classList.remove('open');
+  resetIdleTimer();
+  
+  const video = document.getElementById('video-player');
+  const ccBtn = document.getElementById('cc-btn');
+  ccBtn.classList.add('hidden');
+  ccBtn.classList.remove('active');
+  document.getElementById('spinner').classList.add('show');
+  
+  // Listen for late-arriving embedded CEA-608 captions
+  if (video.textTracks) {
+    video.textTracks.onaddtrack = function() {
+      if (video.textTracks.length > 0) {
+        ccBtn.classList.remove('hidden');
+      }
+    };
+  }
+  
+  if (hls) { hls.destroy(); hls = null; }
+  
+  if (Hls.isSupported()) {
+    hls = new Hls({ enableWorker: true });
+    hls.loadSource(ch.url);
+    hls.attachMedia(video);
+    hls.on(Hls.Events.MANIFEST_PARSED, () => {
+      document.getElementById('spinner').classList.remove('show');
+      video.play().catch(() => {});
+    });
+    hls.on(Hls.Events.ERROR, (event, data) => {
+      if (data.fatal) {
+        document.getElementById('spinner').classList.remove('show');
+        console.error('HLS error', data);
+      }
+    });
+    hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, function() {
+      if (hls.subtitleTracks && hls.subtitleTracks.length > 0) {
+        ccBtn.classList.remove('hidden');
+        hls.subtitleTrack = -1; // default off
+        ccBtn.classList.remove('active');
+      }
+    });
+  } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    video.src = ch.url;
+    video.addEventListener('loadedmetadata', () => {
+      document.getElementById('spinner').classList.remove('show');
+      if (video.textTracks && video.textTracks.length > 0) {
+        ccBtn.classList.remove('hidden');
+        video.textTracks[0].mode = 'hidden';
+      }
+    }, { once: true });
+    video.play().catch(() => {});
+  } else {
+    document.getElementById('spinner').classList.remove('show');
+  }
+}
+
+// ─── TOGGLE CC ───
+function toggleCC() {
+  const btn = document.getElementById('cc-btn');
+  const video = document.getElementById('video-player');
+  resetIdleTimer();
+  
+  if (hls) {
+    if (hls.subtitleTracks && hls.subtitleTracks.length > 0) {
+      if (hls.subtitleTrack === -1) {
+        hls.subtitleTrack = 0; // enable first track
+        btn.classList.add('active');
+      } else {
+        hls.subtitleTrack = -1; // disable
+        btn.classList.remove('active');
+      }
+    }
+  } else if (video.textTracks && video.textTracks.length > 0) {
+    const track = video.textTracks[0];
+    if (track.mode === 'showing') {
+      track.mode = 'hidden';
+      btn.classList.remove('active');
+    } else {
+      track.mode = 'showing';
+      btn.classList.add('active');
+    }
+  }
+}
+
+// Init
+renderTabs();
+renderList();
+resetIdleTimer();
+</script>
+</body>
+</html>
