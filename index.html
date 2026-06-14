@@ -1114,13 +1114,12 @@ window.addEventListener('DOMContentLoaded', async () => {
   // Async fetch Yacine channels and FIFA Matches in background
   try {
     const [beinRes, matchesRes] = await Promise.all([
-      fetch('https://liveworldcup-production.up.railway.app/api/search?query=bein'),
+      fetch('https://liveworldcup-production.up.railway.app/api/categories/4/channels'),
       fetch('https://liveworldcup-production.up.railway.app/api/matches/today')
     ]);
     
     const beinData = await beinRes.json();
     const yacineChannels = (beinData.data || [])
-      .filter(ch => (ch.name || '').toLowerCase().includes('bein'))
       .map(ch => ({
         id: ch.id,
         name: ch.name || 'Unknown',
