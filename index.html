@@ -1083,7 +1083,8 @@ const ALL_CHANNELS = [
 const CAT_LABELS = {
   khmer: 'Cambodian', sports: 'Sports', news: 'News',
   movies: 'Movies', chinese: 'Chinese', korean: 'Korean',
-  vietnamese: 'Vietnamese', kids: 'Kids', music: 'Music'
+  vietnamese: 'Vietnamese', kids: 'Kids', music: 'Music',
+  worldcup: 'World Cup 🏆'
 };
 
 let hls = null;
@@ -1091,7 +1092,7 @@ let activeUrl = null;
 let currentCat = 'all';
 let searchQuery = '';
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   // Keyword-based category assignment for original data
   ALL_CHANNELS.forEach(ch => {
     if (!ch.cat) {
@@ -1109,6 +1110,29 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   renderTabs();
   renderList();
+  
+  // Async fetch Yacine channels in background
+  try {
+    const response = await fetch('http://localhost:8888/api/search?query=bein');
+    const data = await response.json();
+    const yacineChannels = (data.data || [])
+      .filter(ch => (ch.name || '').toLowerCase().includes('bein'))
+      .map(ch => ({
+        name: ch.name || 'Unknown',
+        url: ch.url || ch._stream_url || '',
+        logo: ch.logo || 'https://upload.wikimedia.org/wikipedia/commons/1/1a/BeIN_Sports_Logo.svg',
+        cat: 'worldcup',
+        isYacine: true
+      })).filter(ch => ch.url);
+      
+    if (yacineChannels.length > 0) {
+      ALL_CHANNELS.push(...yacineChannels);
+      renderTabs();
+      renderList();
+    }
+  } catch (err) {
+    console.log("Yacine local server not running. Skipping World Cup channels.");
+  }
 });
 
 // ─── UI IDLE FADE LOGIC ───
@@ -1260,6 +1284,11 @@ function playChannel(chJsonStr) {
   
   if (hls) { hls.destroy(); hls = null; }
   
+  let finalUrl = ch.url;
+  if (ch.isYacine) {
+    finalUrl = `http://localhost:8888/proxy/stream?url=${encodeURIComponent(ch.url)}`;
+  }
+  
   if (Hls.isSupported()) {
     hls = new Hls({ 
       enableWorker: true,
@@ -1268,7 +1297,7 @@ function playChannel(chJsonStr) {
       maxMaxBufferLength: 30,
       liveSyncDurationCount: 3
     });
-    hls.loadSource(ch.url);
+    hls.loadSource(finalUrl);
     hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
       document.getElementById('spinner').classList.remove('show');
@@ -1288,7 +1317,7 @@ function playChannel(chJsonStr) {
       }
     });
   } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-    video.src = ch.url;
+    video.src = finalUrl;
     video.addEventListener('loadedmetadata', () => {
       document.getElementById('spinner').classList.remove('show');
       if (video.textTracks && video.textTracks.length > 0) {
