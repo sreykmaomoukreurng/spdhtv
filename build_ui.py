@@ -433,16 +433,11 @@ window.addEventListener('DOMContentLoaded', async () => {{
     
     // Safety check: Fix FIFA API 'Live' bug by checking the actual date
     const now = new Date();
-    
-    const fifaCodes = {{
-      'NED': 'Netherlands', 'JPN': 'Japan', 'CIV': 'Ivory Coast', 'ECU': 'Ecuador',
-      'GER': 'Germany', 'CUW': 'Curaçao', 'SWE': 'Sweden', 'TUN': 'Tunisia',
-      'ARG': 'Argentina', 'BRA': 'Brazil', 'FRA': 'France', 'ENG': 'England',
-      'ESP': 'Spain', 'POR': 'Portugal', 'ITA': 'Italy', 'BEL': 'Belgium',
-      'CRO': 'Croatia', 'MAR': 'Morocco', 'USA': 'USA', 'MEX': 'Mexico',
-      'CAN': 'Canada', 'SEN': 'Senegal', 'KOR': 'South Korea', 'URU': 'Uruguay',
-      'CHI': 'Chile', 'COL': 'Colombia', 'PER': 'Peru', 'KSA': 'Saudi Arabia'
-    }};
+    // Filter out tournament bracket placeholders (e.g., C3, E1) because ESPN already provides the real matches separately!
+    matchesList = matchesList.filter(m => {{
+      const isPlaceholder = (team) => team && team.name && team.name.length <= 3 && /^[A-Z][0-9]$/i.test(team.name);
+      return !isPlaceholder(m.team1) && !isPlaceholder(m.team2);
+    }});
 
     matchesList = matchesList.map(m => {{
       if (m.status === 'in') {{
@@ -452,18 +447,6 @@ window.addEventListener('DOMContentLoaded', async () => {{
           m.clock = "Upcoming";
         }}
       }}
-      
-      // Fix 'C3 vs C4' bug by extracting the country code from the logo URL
-      const fixTeamName = (team) => {{
-        if (team.name && team.name.length <= 3 && /[0-9]/.test(team.name)) {{
-          const match = team.logo.match(/flags-sq-2\/([A-Z]{{3}})/i);
-          if (match && match[1]) {{
-             team.name = fifaCodes[match[1].toUpperCase()] || match[1].toUpperCase();
-          }}
-        }}
-      }};
-      fixTeamName(m.team1);
-      fixTeamName(m.team2);
       
       // Rebuild the match name
       let scoreStr = m.score === 'None - None' ? '' : ` [${{m.score}}]`;
