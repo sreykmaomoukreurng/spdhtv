@@ -1198,7 +1198,7 @@ window.addEventListener('DOMContentLoaded', async () => {
       let displayName = `${m.team1.name} vs ${m.team2.name}`;
       
       if (m.status === 'in') displayName = `🔴 LIVE: ${displayName} [${statusText}]`;
-      else if (m.status === 'pre') displayName = `📅 ${displayName} [${new Date(m.date).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}]`;
+      else if (m.status === 'pre') displayName = `📅 ${displayName} [${new Date(m.date).toLocaleString([], {weekday: 'short', month: 'short', day: 'numeric', hour: '2-digit', minute:'2-digit'})}]`;
       else displayName = `🏁 ${displayName} [${m.score}]`;
 
       return {
