@@ -1134,6 +1134,20 @@ window.addEventListener('DOMContentLoaded', async () => {
     const fallbackId = '1424'; // beIN SPORTS 1
     
     let matchesList = matchesData.data || [];
+    
+    // Safety check: Fix FIFA API 'Live' bug by checking the actual date
+    const now = new Date();
+    matchesList = matchesList.map(m => {
+      if (m.status === 'in') {
+        const matchDate = new Date(m.date);
+        if (matchDate > now) {
+          m.status = 'pre';
+          m.clock = "Upcoming";
+        }
+      }
+      return m;
+    });
+    
     // Sort matches: Live first, Upcoming next, Finished last
     matchesList.sort((a, b) => {
         const order = { 'in': 1, 'pre': 2, 'post': 3 };
