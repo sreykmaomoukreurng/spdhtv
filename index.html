@@ -1545,6 +1545,17 @@ async function playChannel(chJsonStr) {
     }
   }
   
+  activeUrl = ch.url;
+  
+  document.getElementById('placeholder').classList.add('hidden');
+  document.getElementById('now-title').textContent = ch.name;
+  document.getElementById('now-cat').textContent = CAT_LABELS[ch.cat] || ch.cat;
+  document.title = `${ch.name} · SPHDTV`;
+  
+  document.querySelectorAll('.ch-item').forEach(el => el.classList.remove('active'));
+  const idStr = btoa(unescape(encodeURIComponent(activeUrl))).replace(/[/+=]/g, '');
+  document.querySelectorAll(`.card-${idStr}`).forEach(el => el.classList.add('active'));
+  
   document.getElementById('playlist-sidebar').classList.remove('open');
   resetIdleTimer();
   
