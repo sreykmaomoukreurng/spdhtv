@@ -129,15 +129,28 @@ def fetch_fifa_matches():
                     else:
                         a_flag = "https://a.espncdn.com/i/teamlogos/default-soccer.png"
                 
-                status_raw = m.get("MatchStatus", 0)
+                status_raw = m.get("MatchStatus", 1)
                 status_str = "pre"
                 clock_str = ""
-                if status_raw == 1:
+                
+                if status_raw == 3:
                     status_str = "in"
                     clock_str = "Live"
-                elif status_raw == 3:
-                    status_str = "post"
-                    clock_str = "FT"
+                elif status_raw == 1:
+                    status_str = "pre"
+                else:
+                    # If not 1 or 3, it is likely finished (0, 4, 7, etc.)
+                    try:
+                        import datetime
+                        m_date = datetime.datetime.strptime(m.get("Date"), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=datetime.timezone.utc)
+                        now_utc = datetime.datetime.now(datetime.timezone.utc)
+                        if m_date < now_utc:
+                            status_str = "post"
+                            clock_str = "FT"
+                        else:
+                            status_str = "pre"
+                    except Exception:
+                        status_str = "post"
                     
                 score_str = f"{m.get('HomeTeamScore', 0)} - {m.get('AwayTeamScore', 0)}"
                 

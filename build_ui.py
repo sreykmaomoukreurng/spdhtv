@@ -410,8 +410,8 @@ window.addEventListener('DOMContentLoaded', async () => {{
   // Async fetch Yacine channels and FIFA Matches in background
   try {{
     const [beinRes, matchesRes] = await Promise.all([
-      fetch('http://localhost:8888/api/search?query=bein'),
-      fetch('http://localhost:8888/api/matches/today')
+      fetch('https://liveworldcup-production.up.railway.app/api/search?query=bein'),
+      fetch('https://liveworldcup-production.up.railway.app/api/matches/today')
     ]);
     
     const beinData = await beinRes.json();
@@ -597,7 +597,7 @@ async function playChannel(chJsonStr) {{
   if (ch.isYacine && !ch.url && ch.id) {{
     document.getElementById('now-title').textContent = "Loading stream...";
     try {{
-      const res = await fetch(`http://localhost:8888/api/channel/${{ch.id}}`);
+      const res = await fetch(`https://liveworldcup-production.up.railway.app/api/channel/${{ch.id}}`);
       const data = await res.json();
       if (data.data && data.data.length > 0) {{
         ch.url = data.data[0].url;
@@ -644,7 +644,7 @@ async function playChannel(chJsonStr) {{
   
   let finalUrl = ch.url;
   if (ch.isYacine) {{
-    finalUrl = `http://localhost:8888/proxy/stream?url=${{encodeURIComponent(ch.url)}}`;
+    finalUrl = `https://liveworldcup-production.up.railway.app/proxy/stream?url=${{encodeURIComponent(ch.url)}}`;
   }}
   
   if (Hls.isSupported()) {{
