@@ -418,15 +418,16 @@ window.addEventListener('DOMContentLoaded', async () => {{
     const yacineChannels = (beinData.data || [])
       .filter(ch => (ch.name || '').toLowerCase().includes('bein'))
       .map(ch => ({{
+        id: ch.id,
         name: ch.name || 'Unknown',
         url: ch.url || ch._stream_url || '',
         logo: ch.logo || 'https://upload.wikimedia.org/wikipedia/commons/1/1a/BeIN_Sports_Logo.svg',
         cat: 'worldcup',
         isYacine: true
-      }})).filter(ch => ch.url);
+      }})).filter(ch => ch.url || ch.id);
       
     const matchesData = await matchesRes.json();
-    const fallbackUrl = yacineChannels.length > 0 ? yacineChannels[0].url : '';
+    const fallbackId = '1424'; // beIN SPORTS 1
     
     let matchesList = matchesData.data || [];
     // Sort matches: Live first, Upcoming next, Finished last
@@ -455,8 +456,9 @@ window.addEventListener('DOMContentLoaded', async () => {{
       else displayName = `🏁 ${{displayName}} [${{m.score}}]`;
 
       return {{
+        id: fallbackId,
         name: displayName,
-        url: fallbackUrl,
+        url: '',
         logo: m.team1.logo || 'https://a.espncdn.com/i/teamlogos/default-soccer.png',
         cat: 'worldcup',
         isYacine: true
@@ -589,8 +591,26 @@ function renderList() {{
 }}
 
 // ─── PLAYBACK ───
-function playChannel(chJsonStr) {{
+async function playChannel(chJsonStr) {{
   const ch = JSON.parse(decodeURIComponent(chJsonStr));
+  
+  if (ch.isYacine && !ch.url && ch.id) {{
+    document.getElementById('now-title').textContent = "Loading stream...";
+    try {{
+      const res = await fetch(`http://localhost:8888/api/channel/${{ch.id}}`);
+      const data = await res.json();
+      if (data.data && data.data.length > 0) {{
+        ch.url = data.data[0].url;
+      }} else {{
+        alert("Stream currently unavailable.");
+        return;
+      }}
+    }} catch (e) {{
+      alert("Failed to load stream.");
+      return;
+    }}
+  }}
+
   activeUrl = ch.url;
   
   document.getElementById('placeholder').classList.add('hidden');
