@@ -1260,7 +1260,13 @@ function playChannel(chJsonStr) {
   if (hls) { hls.destroy(); hls = null; }
   
   if (Hls.isSupported()) {
-    hls = new Hls({ enableWorker: true });
+    hls = new Hls({ 
+      enableWorker: true,
+      lowLatencyMode: true,
+      maxBufferLength: 15,
+      maxMaxBufferLength: 30,
+      liveSyncDurationCount: 3
+    });
     hls.loadSource(ch.url);
     hls.attachMedia(video);
     hls.on(Hls.Events.MANIFEST_PARSED, () => {
