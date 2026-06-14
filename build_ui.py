@@ -431,6 +431,7 @@ new_html = f"""<!DOCTYPE html>
   </div>
 
 <script>
+(function() {{
 {channels_js}
 
 const CAT_LABELS = {{
@@ -693,9 +694,7 @@ async function playChannel(chJsonStr) {{
   if (ch.isEncrypted && ch.url) {{
     ch.url = decryptUrl(ch.url);
   }}
-  
-  if (ch.isYacine && !ch.url && ch.id) {{
-    document.getElementById('now-title').textContent = "Loading stream...";
+  if (ch.isYacine) {{
     try {{
       const res = await fetch(`https://liveworldcup-production.up.railway.app/api/channel/${{ch.id}}`);
       const data = await res.json();
@@ -703,24 +702,15 @@ async function playChannel(chJsonStr) {{
         ch.url = data.data[0].url;
       }} else {{
         alert("Stream currently unavailable.");
+        document.getElementById('now-title').textContent = "Select a channel";
         return;
       }}
-    }} catch (e) {{
-      alert("Failed to load stream.");
+    }} catch(e) {{
+      alert("Failed to fetch stream.");
+      document.getElementById('now-title').textContent = "Select a channel";
       return;
     }}
   }}
-
-  activeUrl = ch.url;
-  
-  document.getElementById('placeholder').classList.add('hidden');
-  document.getElementById('now-title').textContent = ch.name;
-  document.getElementById('now-cat').textContent = CAT_LABELS[ch.cat] || ch.cat;
-  document.title = `${{ch.name}} · SPHDTV`;
-  
-  document.querySelectorAll('.ch-item').forEach(el => el.classList.remove('active'));
-  const idStr = btoa(unescape(encodeURIComponent(activeUrl))).replace(/[/+=]/g, '');
-  document.querySelectorAll(`.card-${{idStr}}`).forEach(el => el.classList.add('active'));
   
   document.getElementById('playlist-sidebar').classList.remove('open');
   resetIdleTimer();
@@ -821,6 +811,29 @@ function toggleCC() {{
 renderTabs();
 renderList();
 resetIdleTimer();
+
+// Expose functions
+window.toggleCC = toggleCC;
+window.togglePlaylist = togglePlaylist;
+window.setCat = setCat;
+window.playChannel = playChannel;
+
+}})(); // END OF IIFE
+
+// ─── ANTI-THEFT SHIELD ───
+document.addEventListener('contextmenu', event => event.preventDefault());
+document.addEventListener('keydown', (e) => {{
+    if (e.key === 'F12' || 
+       (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'J' || e.key === 'C')) || 
+       (e.ctrlKey && e.key === 'U')) {{
+        e.preventDefault();
+        return false;
+    }}
+}});
+setInterval(function() {{
+    (function() {{ return false; }}['constructor']('debugger')['call']());
+}}, 500);
+
 </script>
 </body>
 </html>
