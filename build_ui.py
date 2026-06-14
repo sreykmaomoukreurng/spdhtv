@@ -407,11 +407,15 @@ window.addEventListener('DOMContentLoaded', async () => {{
   renderTabs();
   renderList();
   
-  // Async fetch Yacine channels in background
+  // Async fetch Yacine channels and FIFA Matches in background
   try {{
-    const response = await fetch('http://localhost:8888/api/search?query=bein');
-    const data = await response.json();
-    const yacineChannels = (data.data || [])
+    const [beinRes, matchesRes] = await Promise.all([
+      fetch('http://localhost:8888/api/search?query=bein'),
+      fetch('http://localhost:8888/api/matches/today')
+    ]);
+    
+    const beinData = await beinRes.json();
+    const yacineChannels = (beinData.data || [])
       .filter(ch => (ch.name || '').toLowerCase().includes('bein'))
       .map(ch => ({{
         name: ch.name || 'Unknown',
@@ -421,13 +425,23 @@ window.addEventListener('DOMContentLoaded', async () => {{
         isYacine: true
       }})).filter(ch => ch.url);
       
-    if (yacineChannels.length > 0) {{
-      ALL_CHANNELS.push(...yacineChannels);
+    const matchesData = await matchesRes.json();
+    const fallbackUrl = yacineChannels.length > 0 ? yacineChannels[0].url : '';
+    const matchChannels = (matchesData.data || []).map(m => ({{
+      name: `${{m.team1.name}} vs ${{m.team2.name}} [${{m.clock || m.status}}]`,
+      url: fallbackUrl,
+      logo: m.team1.logo || 'https://a.espncdn.com/i/teamlogos/default-soccer.png',
+      cat: 'worldcup',
+      isYacine: true
+    }}));
+      
+    if (yacineChannels.length > 0 || matchChannels.length > 0) {{
+      ALL_CHANNELS.push(...matchChannels, ...yacineChannels);
       renderTabs();
       renderList();
     }}
   }} catch (err) {{
-    console.log("Yacine local server not running. Skipping World Cup channels.");
+    console.log("Yacine local server not running. Skipping World Cup channels.", err);
   }}
 }});
 
