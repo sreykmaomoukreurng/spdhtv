@@ -52,6 +52,46 @@ def get_player_config():
         player_config_cache = api_fetch("config").get("data", {})
     return player_config_cache
 
+# ── Channel health check with caching ──
+import time as _time
+_health_cache = {"data": None, "ts": 0}
+HEALTH_CACHE_TTL = 300  # 5 minutes
+
+def _check_one_url(ch):
+    url = ch.get("url", "").strip()
+    name = ch.get("name", "").strip()
+    if not url:
+        return None
+    try:
+        req = urllib.request.Request(url)
+        req.add_header("User-Agent", "Mozilla/5.0 (Windows NT 10.0; Win64; x64)")
+        req.get_method = lambda: 'GET'
+        with urllib.request.urlopen(req, timeout=8) as resp:
+            resp.read(256)
+            return name
+    except Exception:
+        return None
+
+def get_channel_health():
+    global _health_cache
+    now = _time.time()
+    if _health_cache["data"] is not None and (now - _health_cache["ts"]) < HEALTH_CACHE_TTL:
+        return _health_cache["data"]
+
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pdtvhd_channels.json"), "r", encoding="utf-8") as f:
+            channels = json.load(f)
+    except Exception:
+        return []
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=20) as executor:
+        results = list(executor.map(_check_one_url, channels))
+
+    working = [name for name in results if name is not None]
+    _health_cache = {"data": working, "ts": now}
+    print(f"  Health check: {len(working)}/{len(channels)} channels alive")
+    return working
+
 def generate_wms_auth_sign(stream_url, wmp, ip, wmv='5'):
     try:
         path = urllib.parse.urlparse(stream_url).path
@@ -221,6 +261,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 iptv_matches = [ch for ch in iptv_all if query and query in ch.get("name", "").lower()]
                 
                 data["data"] = yacine_channels + iptv_matches
+            elif endpoint == "channel-health":
+                working = get_channel_health()
+                data = {"data": working}
             elif "channels" in endpoint and endpoint.startswith("categories/"):
                 if qs:
                     endpoint += "?" + urllib.parse.urlencode({k: v[0] for k, v in qs.items()})

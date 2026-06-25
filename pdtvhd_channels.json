@@ -1,18 +1,33 @@
 [
   {
-    "name": "beIN Sports",
-    "url": "https://stream.pdtvhd.com/LiveApp/streams/FIFAWorldCup.m3u8",
-    "logo": "https://i.postimg.cc/wvqNnDgn/logo-(1).png"
+    "name": "TSN Sports",
+    "url": "https://cdn.pdtvhd.com/Sports/streams/PDTVHDSports.m3u8",
+    "logo": "https://i.postimg.cc/PJ6v4PvN/TSN-Sports.png"
   },
   {
-    "name": "beIN Sports 1",
-    "url": "https://stream.pdtvhd.com/LiveApp/streams/1001TV.m3u8",
-    "logo": "https://i.postimg.cc/HnS96BM6/1.png"
+    "name": "Fox Sports",
+    "url": "https://cdn.pdtvhd.com/Sports/streams/FoxSports.m3u8",
+    "logo": "https://i.postimg.cc/0jvJ7n7w/Fox-Sports.png"
   },
   {
-    "name": "beIN Sports 2",
-    "url": "https://stream.pdtvhd.com/LiveApp/streams/FIFA.m3u8",
-    "logo": "https://i.postimg.cc/hjc8gHbd/2.png"
+    "name": "Record Sports",
+    "url": "https://cdn.pdtvhd.com/Sports/streams/1001TVSports.m3u8",
+    "logo": "https://i.postimg.cc/QC3pf5Pt/logo5.png"
+  },
+  {
+    "name": "beIN Sports1",
+    "url": "https://live.eac-news.com/Sports/streams/beINSports.m3u8",
+    "logo": "https://i.postimg.cc/CxJQxk1Z/logo-(5).png"
+  },
+  {
+    "name": "sporttv1",
+    "url": "https://live.eac-news.com/Sports/streams/sporttv1.m3u8",
+    "logo": "https://i.postimg.cc/0jdCH1KC/logo-(6).png"
+  },
+  {
+    "name": "TRT1 Sports",
+    "url": "https://live.eac-news.com/Sports/streams/Trt1.m3u8",
+    "logo": "https://i.postimg.cc/tTp3b8SD/logo.png"
   },
   {
     "name": "TVK",
@@ -26,38 +41,38 @@
   },
   {
     "name": "BTV",
-    "url": "https://live.pdtvhd.com/live/streams/btv.m3u8",
+    "url": "https://9b6lez5elpxw-hls-live.5centscdn.com/btv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
     "logo": "https://i.postimg.cc/mrt0X6hX/BTV.png"
   },
   {
     "name": "Bayon",
-    "url": "https://live.pdtvhd.com/live/streams/bayon.m3u8",
+    "url": "https://9b6lez5elpxw-hls-live.5centscdn.com/bayon/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
     "logo": "https://i.postimg.cc/9MP1JGP6/BAYON-TV-LOGO.png"
   },
   {
     "name": "CTN",
-    "url": "https://live.pdtvhd.com/live/streams/ctn.m3u8",
+    "url": "https://live.happywatch99.com/ctn/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
     "logo": "https://i.imgur.com/r523kOq.png"
   },
   {
     "name": "CNC",
-    "url": "https://live.pdtvhd.com/live/streams/cnc.m3u8",
+    "url": "https://server.dtvhd.com/memfs/875f07b3-526a-45ab-a0ca-f7053935192f.m3u8",
     "logo": "https://i.postimg.cc/3Nd17P5P/cnc.jpg"
   },
   {
     "name": "MyTV",
-    "url": "https://live.pdtvhd.com/live/streams/mytv.m3u8",
+    "url": "https://live.happywatch99.com/mytv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
     "logo": "https://i.postimg.cc/Nj76hg2h/13-400-import.png"
   },
   {
     "name": "Town HD",
-    "url": "https://restream.dtvhd.com/memfs/2952be40-51cc-4366-ac15-28a438e3e7c5.m3u8",
+    "url": "https://restream.dtvhd.com/memfs/f1b1d225-57c1-4266-a80f-2e975b4150b8.m3u8",
     "logo": "https://i.postimg.cc/2yhLkdGT/c312928b2c77-640-360.png"
   },
   {
-    "name": "ITV",
-    "url": "https://server.dtvhd.com/memfs/86546a28-c817-429e-a9d6-77936bc1e5ba.m3u8",
-    "logo": "https://i.postimg.cc/MT8Skyc6/I.png"
+    "name": "ITV HD",
+    "url": "https://server.dtvhd.com/memfs/00df254f-2029-499f-a9e3-0e1e8217aab9.m3u8",
+    "logo": "https://i.postimg.cc/ZK6MdXfZ/logo-(4).png"
   },
   {
     "name": "Apsara",
@@ -66,17 +81,17 @@
   },
   {
     "name": "TV5",
-    "url": "https://server.dtvhd.com/memfs/66558798-cda3-4c73-b884-3c68da473c35.m3u8",
+    "url": "https://server.dtvhd.com/memfs/2dfb1483-3b43-43c8-992a-986f171c6d1e.m3u8",
     "logo": "https://i.imgur.com/iMZLyoX.png"
   },
   {
     "name": "CTV8",
-    "url": "https://server.dtvhd.com/memfs/92d5968d-1b58-486d-a1ba-7b5a3f21c16c.m3u8",
+    "url": "https://server.dtvhd.com/memfs/08e60745-2791-4fb3-b7ee-27a8d9ecd225.m3u8",
     "logo": "https://i.imgur.com/yrdr4Po.png"
   },
   {
     "name": "CTV9",
-    "url": "https://cdn.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8",
+    "url": "https://stream.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8",
     "logo": "https://i.postimg.cc/SQCbRw14/CTV9-logo.png"
   },
   {
@@ -87,7 +102,12 @@
   {
     "name": "MSJ TV",
     "url": "https://live.dtvhd.com/LiveApp/streams/MSJTV_hd_playlist.m3u8",
-    "logo": "https://i.postimg.cc/vTZ9zxtW/Tilsl-GU.png"
+    "logo": "https://i.postimg.cc/ZKBq1ncm/logomsj.png"
+  },
+  {
+    "name": "PNN",
+    "url": "https://live.dtvhd.com/live/streams/PNNHD.m3u8",
+    "logo": "https://i.postimg.cc/PrzgrXXs/logo-(1).png"
   },
   {
     "name": "NTV",
@@ -96,17 +116,17 @@
   },
   {
     "name": "MoINFO",
-    "url": "https://stream.pdtvhd.com/live/streams/MINISTRY.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/309a68d6-96a1-498e-85ed-ec0bbf1ef5f6.m3u8",
     "logo": "https://i.postimg.cc/m2cVfK7h/Mo-INFO.png"
   },
   {
     "name": "MOI TV",
-    "url": "https://restream.dtvhd.com/memfs/7a8a600e-5fb0-47a5-92cf-881e198e05a0.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/580d5798-ae3c-4330-931e-48261933130d.m3u8",
     "logo": "https://i.postimg.cc/G28Jwyyp/MOI-TV.png"
   },
   {
     "name": "ABC Cambodia",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/abccambodia_khmer_etv.playlist.m3u8",
+    "url": "https://live.pdtvhd.com/LiveApp/streams/ABCCambodia.m3u8",
     "logo": "https://i.postimg.cc/qMvkwxVy/photo-2024-06-03-07-51-59.png"
   },
   {
@@ -136,12 +156,12 @@
   },
   {
     "name": "Fresh News",
-    "url": "https://restream.dtvhd.com/memfs/2e82fb81-bb5b-41d0-93c4-09af963d649e.m3u8",
+    "url": "https://server.dtvhd.com/memfs/3172c8a0-d727-4ad1-8363-8841f54dbb27.m3u8",
     "logo": "https://i.postimg.cc/6QqYthbL/unnamed.png"
   },
   {
     "name": "EAC News",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/Eacnews.m3u8",
+    "url": "https://live.eac-news.com/LiveApp/streams/eacnews.m3u8",
     "logo": "https://i.postimg.cc/sXyx5nFy/5.png"
   },
   {
@@ -151,8 +171,13 @@
   },
   {
     "name": "EBC Education",
-    "url": "https://restream.pdtvhd.com/memfs/5dc47eab-3fd3-4ad2-a35a-89581a2a7228.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/be1f3bfe-a36a-4d6d-8e47-d43a1c316a04.m3u8",
     "logo": "https://i.postimg.cc/YqLRBnzf/New-Project.png"
+  },
+  {
+    "name": "ASIA",
+    "url": "https://stream.mekongtv.net/livemp4/B2BChannel.stream/chunklist_w1580825333.m3u8",
+    "logo": "https://i.postimg.cc/wBcmKBhZ/logo.png"
   },
   {
     "name": "Netflix KH",
@@ -161,22 +186,22 @@
   },
   {
     "name": "Top Music",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8",
     "logo": "https://i.postimg.cc/L81tH6zH/unnamed.png"
   },
   {
     "name": "Khmer Dub",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8",
     "logo": "https://i.postimg.cc/MKkR9JCD/17.png"
   },
   {
     "name": "TVB",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/TVBHD.m3u8",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/TVBHD.m3u8",
     "logo": "https://i.postimg.cc/1z4f9Wxr/18.png"
   },
   {
     "name": "Sastra Film",
-    "url": "https://cdn.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8",
+    "url": "https://stream.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8",
     "logo": "https://i.postimg.cc/L8Q80zJw/unnamed.png"
   },
   {
@@ -195,29 +220,14 @@
     "logo": "https://i.postimg.cc/SNnJcTTP/8.png"
   },
   {
-    "name": "DTH FILM1",
-    "url": "https://restream.pdtvhd.com/memfs/90893a52-6e2f-4e93-895e-edc1c7946b5c.m3u8",
-    "logo": "https://i.postimg.cc/cJBQPkN5/11.png"
-  },
-  {
     "name": "Netlink",
     "url": "https://netlink.netlinkbroadcaster.com/hls/test.m3u8",
     "logo": "https://i.postimg.cc/0NMTfmRP/9.png"
   },
   {
-    "name": "We6",
-    "url": "https://live.pdtvhd.com/live/streams/we6.m3u8",
-    "logo": "https://i.postimg.cc/Fzr77hr3/w6.png"
-  },
-  {
     "name": "ARDB TV",
     "url": "https://ardbtv.ardb.com.kh:8443/tv-live/tv-online_1080p.m3u8",
     "logo": "https://i.postimg.cc/vTyPFx1b/4.png"
-  },
-  {
-    "name": "SERC",
-    "url": "https://live.dtvhd.com/live/streams/SERC.m3u8",
-    "logo": "https://i.postimg.cc/sx6Td0kG/Sercdigital-HD.png"
   },
   {
     "name": "Sbm News",
@@ -228,6 +238,16 @@
     "name": "KPS99TV",
     "url": "https://restream.pdtvhd.com/memfs/42e9e6bf-80b9-46c2-b59b-d6b501d82918.m3u8",
     "logo": "https://i.postimg.cc/RVQ462wf/6.png"
+  },
+  {
+    "name": "Sabay one 1",
+    "url": "https://live.happywatch99.com/hangmeas/0c00b89a106bb365ec031b28fa3ae499.sdp/chunks.m3u8",
+    "logo": "https://i.postimg.cc/59CcDc6H/logo-(2).png"
+  },
+  {
+    "name": "sky one cinema 2",
+    "url": "https://live.happywatch99.com/rhm/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8",
+    "logo": "https://i.postimg.cc/xdhxPCGv/logo-(3).png"
   },
   {
     "name": "Chinese Drama",
@@ -265,14 +285,24 @@
     "logo": "https://i.postimg.cc/FHb38Cyy/2.png"
   },
   {
+    "name": "Cartoonito",
+    "url": "https://live.pdtvhd.com/live/streams/cartoonito.m3u8",
+    "logo": "https://i.postimg.cc/m28NknPP/logo-(1).png"
+  },
+  {
     "name": "Wild Earth",
     "url": "https://restream.pdtvhd.com/memfs/9d8ab217-94af-467e-9e52-cdc125b99ccd.m3u8",
     "logo": "https://i.postimg.cc/gjv3pgCs/3.png"
   },
   {
     "name": "NAT GEO",
-    "url": "https://live.dtvhd.com/LiveApp/streams/lovenature.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/0c075e85-d9f0-448e-b839-d2270d811f58.m3u8",
     "logo": "https://i.postimg.cc/C5NdJ9T0/4.png"
+  },
+  {
+    "name": "LOVENATURE",
+    "url": "https://restream.pdtvhd.com/memfs/9e6205cb-2c2c-41ed-a7e5-831ccaade4d1.m3u8",
+    "logo": "https://i.postimg.cc/d3TP3CB3/logo-(2).png"
   },
   {
     "name": "ONE",
@@ -280,19 +310,39 @@
     "logo": "https://i.postimg.cc/Vvt8ZbDM/ONE.png"
   },
   {
-    "name": "Astro",
-    "url": "https://live.pdtvhd.com/live/streams/astro.m3u8",
-    "logo": "https://i.postimg.cc/mgXJ3QH7/New-Project.png"
-  },
-  {
     "name": "PREMIER",
-    "url": "https://restream.dtvhd.com/memfs/94e924cf-f644-4f56-b5f6-fd35e0c0252c.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/f6d67cef-70e4-4275-a55d-9ded55973102.m3u8",
     "logo": "https://i.postimg.cc/k5qGvTwG/New-Project.png"
   },
   {
-    "name": "Premier League",
-    "url": "https://live.dtvhd.com/live/streams/PremierLeague.m3u8",
-    "logo": "https://i.postimg.cc/Jz3rz7hy/Premier-League.png"
+    "name": "beIN Sports1",
+    "url": "https://live.eac-news.com/Sports/streams/beINSports.m3u8",
+    "logo": "https://i.postimg.cc/CxJQxk1Z/logo-(5).png"
+  },
+  {
+    "name": "sporttv1",
+    "url": "https://live.eac-news.com/Sports/streams/sporttv1.m3u8",
+    "logo": "https://i.postimg.cc/0jdCH1KC/logo-(6).png"
+  },
+  {
+    "name": "TRT1 Sports",
+    "url": "https://live.eac-news.com/Sports/streams/Trt1.m3u8",
+    "logo": "https://i.postimg.cc/tTp3b8SD/logo.png"
+  },
+  {
+    "name": "beINSports1",
+    "url": "https://restream.dtvhd.com/memfs/a16caf2f-6085-46a4-a73f-ae0335fd8ed0.m3u8",
+    "logo": "https://i.postimg.cc/CxJQxk1Z/logo-(5).png"
+  },
+  {
+    "name": "sporttv1",
+    "url": "https://restream.dtvhd.com/memfs/fa70888e-c928-4e7c-a162-0e8ac157a25d.m3u8",
+    "logo": "https://i.postimg.cc/0jdCH1KC/logo-(6).png"
+  },
+  {
+    "name": "1001TV Sports",
+    "url": "https://cdn.pdtvhd.com/Sports/streams/1001TVSports.m3u8",
+    "logo": "https://i.postimg.cc/CKPKXWxy/logo-(4).png"
   },
   {
     "name": "Sky Sport",
@@ -301,38 +351,13 @@
   },
   {
     "name": "Skysportfootball",
-    "url": "https://restream.pdtvhd.com/memfs/2bcd84f9-2987-4fee-9eb8-a1b36bfee21b.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/c20b216f-8db2-43c7-b90d-da3082765ca0.m3u8",
     "logo": "https://i.postimg.cc/8CBGBTfs/skysportfootball.png"
   },
   {
     "name": "laliga  Sport",
     "url": "https://restream.pdtvhd.com/memfs/a2e31d6c-c858-46c4-a3e1-e5bc2844bcdf.m3u8",
     "logo": "https://i.postimg.cc/Twpk296k/laliga.png"
-  },
-  {
-    "name": "beIN Sports 1",
-    "url": "https://restream.dtvhd.com/memfs/ad583f18-1ed1-4c0f-9a11-47f54622d874.m3u8",
-    "logo": "https://i.postimg.cc/2SHcg5Fd/6.png"
-  },
-  {
-    "name": "beIN SPORTS 8",
-    "url": "https://restream.pdtvhd.com/memfs/98e87097-8358-4fcd-af62-2c22477898e1.m3u8",
-    "logo": "https://i.postimg.cc/MGL1jmsD/be-IN-SPORTS-8-PREMIUM.png"
-  },
-  {
-    "name": "BeiN Sports Xtra",
-    "url": "https://restream.dtvhd.com/memfs/45601845-15bd-42c6-b071-4612ba2d788e.m3u8",
-    "logo": "https://i.postimg.cc/FHDsdJJX/Bei-N-Sports-Xtra.png"
-  },
-  {
-    "name": "TVRI Sport",
-    "url": "https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8",
-    "logo": "https://i.postimg.cc/9MjfQJwF/TVRI-Sport.png"
-  },
-  {
-    "name": "TSport",
-    "url": "https://live.dtvhd.com/LiveApp/streams/tsport.m3u8",
-    "logo": "https://i.postimg.cc/NfLQYWCp/TSport.png"
   },
   {
     "name": "TyC Sports",
@@ -346,17 +371,17 @@
   },
   {
     "name": "HBO",
-    "url": "https://restream.pdtvhd.com/memfs/89189d1c-1713-4190-9730-f47473c147db.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/2dce569f-1c7d-4dbc-b1a4-d4e98bbc4818.m3u8",
     "logo": "https://i.postimg.cc/R0wq0jFR/HBO.png"
   },
   {
-    "name": "HBO1",
-    "url": "https://restream.pdtvhd.com/memfs/70f44282-1a31-4d2a-8af9-50ef15ce2e58.m3u8",
+    "name": "HBO2",
+    "url": "https://restream.pdtvhd.com/memfs/526d5297-1392-49af-8538-3e73d48846b0.m3u8",
     "logo": "https://i.postimg.cc/8zMTdLSN/HBO1.png"
   },
   {
     "name": "NETFLIX",
-    "url": "https://restream.dtvhd.com/memfs/2286d0b4-65b9-497e-9130-0bc43c149c4c.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/1e857e71-d00c-4b27-8152-9910bf55b48b.m3u8",
     "logo": "https://i.postimg.cc/SQnR22JQ/Netflix-N.png"
   },
   {
@@ -371,7 +396,7 @@
   },
   {
     "name": "Star Movies",
-    "url": "https://live.dtvhd.com/LiveApp/streams/starmovies.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/12e0742d-8262-44ba-aa3c-8317dbd35ac4.m3u8",
     "logo": "https://i.postimg.cc/pdnWpf6Z/Star-Movies.png"
   },
   {
@@ -471,7 +496,7 @@
   },
   {
     "name": "TV5 Monde",
-    "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(style1)/variant.m3u8",
+    "url": "https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8",
     "logo": "https://i.postimg.cc/8Cqvrd4m/mobile-app-icon-new.webp"
   },
   {
@@ -481,7 +506,7 @@
   },
   {
     "name": "CNBC",
-    "url": "https://liveh34.vtvprime.vn/hls/CNBC/03.m3u8",
+    "url": "https://cdn-uk3-eu.lncnetworks.host/hls/cnbc_live/index.m3u8",
     "logo": "https://i.postimg.cc/HsBTNpqj/png-clipart-cnbc-logo-of-nbc-television-others-miscellaneous-television-removebg-preview.png"
   },
   {
@@ -501,7 +526,7 @@
   },
   {
     "name": "CCTV1",
-    "url": "https://restream.pdtvhd.com/memfs/f616af5a-d90d-413c-bc00-1141a6af8fdf.m3u8",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv1.m3u8",
     "logo": "https://i.postimg.cc/hGGV2QJ8/cctv1.png"
   },
   {
@@ -511,12 +536,17 @@
   },
   {
     "name": "CCTV4",
-    "url": "https://restream.pdtvhd.com/memfs/ed8db5b8-10fe-4296-902f-6ce4eba9c64f.m3u8",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv4.m3u8",
     "logo": "https://i.postimg.cc/QdcXZRfM/CCTV4.png"
   },
   {
+    "name": "CCTV5",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv5plus.m3u8",
+    "logo": "https://i.postimg.cc/fRzdbSf2/6.png.png"
+  },
+  {
     "name": "CCTV6",
-    "url": "https://restream.pdtvhd.com/memfs/83ac3f7b-020b-4fe2-b95f-d263f0164334.m3u8",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv6.m3u8",
     "logo": "https://i.postimg.cc/fRzdbSf2/6.png.png"
   },
   {
@@ -531,7 +561,7 @@
   },
   {
     "name": "CCTV9",
-    "url": "https://restream.pdtvhd.com/memfs/e101e570-a125-4345-a010-22a35a39c71e.m3u8",
+    "url": "https://live.dtvhd.com/LiveApp/streams/cctv9.m3u8",
     "logo": "https://i.postimg.cc/dVNhtH13/9.png.png"
   },
   {
@@ -681,12 +711,12 @@
   },
   {
     "name": "DaNangTV1",
-    "url": "https://restream.pdtvhd.com/memfs/8d9dd355-c095-46e8-8e5a-fcddddc0bd16.m3u8",
+    "url": "https://restream.pdtvhd.com/memfs/e1e63131-d6b2-4548-a771-113fa13ad555.m3u8",
     "logo": "https://i.postimg.cc/mkvkP8sy/Da-Nang-TV1.png"
   },
   {
     "name": "DaNangTV2",
-    "url": "https://restream.pdtvhd.com/memfs/6dbaf1ae-aac5-4682-a2c1-bd08295df8bb.m3u8",
+    "url": "https://livetv.mylifeisgood.net.ru/channels/startlive.m3u8",
     "logo": "https://i.postimg.cc/gJqWWpzS/Da-Nang-TV2.png"
   },
   {

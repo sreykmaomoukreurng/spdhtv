@@ -555,7 +555,55 @@ window.addEventListener('DOMContentLoaded', async () => {{
   }} catch (err) {{
     console.log("Yacine local server not running. Skipping World Cup channels.", err);
   }}
+
+  // ─── AUTO HEALTH CHECK: hide dead channels ───
+  checkChannelHealth();
+  setInterval(checkChannelHealth, 300000); // re-check every 5 minutes
 }});
+
+const SERVER = 'https://liveworldcup-production.up.railway.app';
+let deadChannelNames = new Set();
+
+async function checkChannelHealth() {{
+  try {{
+    const res = await fetch(SERVER + '/api/channel-health');
+    const data = await res.json();
+    const workingNames = new Set(data.data || []);
+    
+    if (workingNames.size === 0) return; // server error, don't hide everything
+    
+    let removed = 0;
+    for (let i = ALL_CHANNELS.length - 1; i >= 0; i--) {{
+      const ch = ALL_CHANNELS[i];
+      // Only check non-Yacine channels (Yacine streams are fetched on demand)
+      if (!ch.isYacine && ch.url && !workingNames.has(ch.name)) {{
+        deadChannelNames.add(ch.name);
+        ALL_CHANNELS.splice(i, 1);
+        removed++;
+      }}
+    }}
+    if (removed > 0) {{
+      console.log(`Health check: hidden ${{removed}} dead channels`);
+      renderTabs();
+      renderList();
+    }}
+  }} catch(e) {{
+    console.log('Health check unavailable:', e);
+  }}
+}}
+
+// Hide a single channel by name (called when playback fails)
+function hideDeadChannel(channelName) {{
+  if (!channelName || deadChannelNames.has(channelName)) return;
+  deadChannelNames.add(channelName);
+  for (let i = ALL_CHANNELS.length - 1; i >= 0; i--) {{
+    if (ALL_CHANNELS[i].name === channelName) {{
+      ALL_CHANNELS.splice(i, 1);
+    }}
+  }}
+  renderTabs();
+  renderList();
+}}
 
 // ─── UI IDLE FADE LOGIC ───
 let idleTimeout = null;
@@ -766,6 +814,10 @@ async function playChannel(chJsonStr) {{
       if (data.fatal) {{
         document.getElementById('spinner').classList.remove('show');
         console.error('HLS error', data);
+        // Auto-hide this dead channel from the list
+        hideDeadChannel(ch.name);
+        document.getElementById('now-title').textContent = 'Stream unavailable';
+        document.getElementById('now-cat').textContent = '';
       }}
     }});
     hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, function() {{

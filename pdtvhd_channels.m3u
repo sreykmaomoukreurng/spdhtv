@@ -1,48 +1,56 @@
 #EXTM3U
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/wvqNnDgn/logo-(1).png",beIN Sports
-https://stream.pdtvhd.com/LiveApp/streams/FIFAWorldCup.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/HnS96BM6/1.png",beIN Sports 1
-https://stream.pdtvhd.com/LiveApp/streams/1001TV.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/hjc8gHbd/2.png",beIN Sports 2
-https://stream.pdtvhd.com/LiveApp/streams/FIFA.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/PJ6v4PvN/TSN-Sports.png",TSN Sports
+https://cdn.pdtvhd.com/Sports/streams/PDTVHDSports.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/0jvJ7n7w/Fox-Sports.png",Fox Sports
+https://cdn.pdtvhd.com/Sports/streams/FoxSports.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/QC3pf5Pt/logo5.png",Record Sports
+https://cdn.pdtvhd.com/Sports/streams/1001TVSports.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/CxJQxk1Z/logo-(5).png",beIN Sports1
+https://live.eac-news.com/Sports/streams/beINSports.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/0jdCH1KC/logo-(6).png",sporttv1
+https://live.eac-news.com/Sports/streams/sporttv1.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/tTp3b8SD/logo.png",TRT1 Sports
+https://live.eac-news.com/Sports/streams/Trt1.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/xds5mfzX/kkkk.png",TVK
 https://live.kh.malimarcdn.com/live/tvk.stream/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/9FWD6GSM/2222.png",TVK 2
 https://live.kh.malimarcdn.com/live/tvk2.stream/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/mrt0X6hX/BTV.png",BTV
-https://live.pdtvhd.com/live/streams/btv.m3u8
+https://9b6lez5elpxw-hls-live.5centscdn.com/btv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/9MP1JGP6/BAYON-TV-LOGO.png",Bayon
-https://live.pdtvhd.com/live/streams/bayon.m3u8
+https://9b6lez5elpxw-hls-live.5centscdn.com/bayon/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/r523kOq.png",CTN
-https://live.pdtvhd.com/live/streams/ctn.m3u8
+https://live.happywatch99.com/ctn/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/3Nd17P5P/cnc.jpg",CNC
-https://live.pdtvhd.com/live/streams/cnc.m3u8
+https://server.dtvhd.com/memfs/875f07b3-526a-45ab-a0ca-f7053935192f.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Nj76hg2h/13-400-import.png",MyTV
-https://live.pdtvhd.com/live/streams/mytv.m3u8
+https://live.happywatch99.com/mytv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/2yhLkdGT/c312928b2c77-640-360.png",Town HD
-https://restream.dtvhd.com/memfs/2952be40-51cc-4366-ac15-28a438e3e7c5.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/MT8Skyc6/I.png",ITV
-https://server.dtvhd.com/memfs/86546a28-c817-429e-a9d6-77936bc1e5ba.m3u8
+https://restream.dtvhd.com/memfs/f1b1d225-57c1-4266-a80f-2e975b4150b8.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/ZK6MdXfZ/logo-(4).png",ITV HD
+https://server.dtvhd.com/memfs/00df254f-2029-499f-a9e3-0e1e8217aab9.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/9wJe71I.png",Apsara
 https://server.dtvhd.com/memfs/7d0ed32f-fb50-4636-b990-0cc1211c073c.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/iMZLyoX.png",TV5
-https://server.dtvhd.com/memfs/66558798-cda3-4c73-b884-3c68da473c35.m3u8
+https://server.dtvhd.com/memfs/2dfb1483-3b43-43c8-992a-986f171c6d1e.m3u8
 #EXTINF:-1 tvg-logo="https://i.imgur.com/yrdr4Po.png",CTV8
-https://server.dtvhd.com/memfs/92d5968d-1b58-486d-a1ba-7b5a3f21c16c.m3u8
+https://server.dtvhd.com/memfs/08e60745-2791-4fb3-b7ee-27a8d9ecd225.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/SQCbRw14/CTV9-logo.png",CTV9
-https://cdn.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8
+https://stream.pdtvhd.com/live/streams/ctv9_hd_playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Y9wz1SP4/SEATV.png",SEATV
 https://seatv.netlinkbroadcaster.com/hls/test.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/vTZ9zxtW/Tilsl-GU.png",MSJ TV
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/ZKBq1ncm/logomsj.png",MSJ TV
 https://live.dtvhd.com/LiveApp/streams/MSJTV_hd_playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/PrzgrXXs/logo-(1).png",PNN
+https://live.dtvhd.com/live/streams/PNNHD.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/DwGTZj30/NTV.png",NTV
 https://live.dtvhd.com/LiveApp/streams/NTVHDA.Dtvhd.com.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/m2cVfK7h/Mo-INFO.png",MoINFO
-https://stream.pdtvhd.com/live/streams/MINISTRY.m3u8
+https://restream.pdtvhd.com/memfs/309a68d6-96a1-498e-85ed-ec0bbf1ef5f6.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/G28Jwyyp/MOI-TV.png",MOI TV
-https://restream.dtvhd.com/memfs/7a8a600e-5fb0-47a5-92cf-881e198e05a0.m3u8
+https://restream.pdtvhd.com/memfs/580d5798-ae3c-4330-931e-48261933130d.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/qMvkwxVy/photo-2024-06-03-07-51-59.png",ABC Cambodia
-https://cdn.pdtvhd.com/LiveApp/streams/abccambodia_khmer_etv.playlist.m3u8
+https://live.pdtvhd.com/LiveApp/streams/ABCCambodia.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/mDjv1Krj/1.png",Khmer TV
 https://livefta.malimarcdn.com/ftaedge00/khmertv2020.stream/chunklist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/DZ9F36FV/14.png",SHS TV
@@ -54,43 +62,43 @@ https://live.happywatch99.com/ppdhdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playl
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/1XQTKjsZ/15.png",CA TV
 https://live.happywatch99.com/kaahdtv/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/6QqYthbL/unnamed.png",Fresh News
-https://restream.dtvhd.com/memfs/2e82fb81-bb5b-41d0-93c4-09af963d649e.m3u8
+https://server.dtvhd.com/memfs/3172c8a0-d727-4ad1-8363-8841f54dbb27.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/sXyx5nFy/5.png",EAC News
-https://cdn.pdtvhd.com/LiveApp/streams/Eacnews.m3u8
+https://live.eac-news.com/LiveApp/streams/eacnews.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/sgk4CRWN/unnamed-(1).png",Wiki TV
 https://stream.wikitv.asia/live/ngrp:myStream_all/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/YqLRBnzf/New-Project.png",EBC Education
-https://restream.pdtvhd.com/memfs/5dc47eab-3fd3-4ad2-a35a-89581a2a7228.m3u8
+https://restream.pdtvhd.com/memfs/be1f3bfe-a36a-4d6d-8e47-d43a1c316a04.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/wBcmKBhZ/logo.png",ASIA
+https://stream.mekongtv.net/livemp4/B2BChannel.stream/chunklist_w1580825333.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/sD0mjNqj/16.png",Netflix KH
 https://live.dtvhd.com/live/streams/Netflix.Dtvhd.com.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/L81tH6zH/unnamed.png",Top Music
-https://cdn.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8
+https://stream.pdtvhd.com/LiveApp/streams/AGGMusicHD.tv360.metfone.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/MKkR9JCD/17.png",Khmer Dub
-https://cdn.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8
+https://stream.pdtvhd.com/LiveApp/streams/AGGMovieHD.tv360.metfone.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/1z4f9Wxr/18.png",TVB
-https://cdn.pdtvhd.com/LiveApp/streams/TVBHD.m3u8
+https://stream.pdtvhd.com/LiveApp/streams/TVBHD.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/L8Q80zJw/unnamed.png",Sastra Film
-https://cdn.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8
+https://stream.pdtvhd.com/LiveApp/streams/SastrafilmHD.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/0yMnH1Zm/9.png",Comedy
 https://live.dtvhd.com/live/streams/CanDYHD.Dtvhd.com.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/7hnbmhJs/14.png",Chinese Film
 https://live-evg19.tv360.metfone.com.kh/hls/hls-cambodia/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/SNnJcTTP/8.png",A24
 https://live-evg3.tv360.metfone.com.kh/live_hq/13_metfone_film/chunks.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/cJBQPkN5/11.png",DTH FILM1
-https://restream.pdtvhd.com/memfs/90893a52-6e2f-4e93-895e-edc1c7946b5c.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/0NMTfmRP/9.png",Netlink
 https://netlink.netlinkbroadcaster.com/hls/test.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/Fzr77hr3/w6.png",We6
-https://live.pdtvhd.com/live/streams/we6.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/vTyPFx1b/4.png",ARDB TV
 https://ardbtv.ardb.com.kh:8443/tv-live/tv-online_1080p.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/sx6Td0kG/Sercdigital-HD.png",SERC
-https://live.dtvhd.com/live/streams/SERC.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/JnfKHgwq/New-Project.png",Sbm News
 https://restream.pdtvhd.com/memfs/87527b47-c03d-4e5c-a61f-33e47c8a99df.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/RVQ462wf/6.png",KPS99TV
 https://restream.pdtvhd.com/memfs/42e9e6bf-80b9-46c2-b59b-d6b501d82918.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/59CcDc6H/logo-(2).png",Sabay one 1
+https://live.happywatch99.com/hangmeas/0c00b89a106bb365ec031b28fa3ae499.sdp/chunks.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/xdhxPCGv/logo-(3).png",sky one cinema 2
+https://live.happywatch99.com/rhm/0c00b89a106bb365ec031b28fa3ae499.sdp/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/m2sJhzHn/Chinese-Drama.png",Chinese Drama
 https://live.dtvhd.com/live/streams/ChineseDrama.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/wB7bnDCc/Korean-Drama.png",Korean Drama
@@ -105,50 +113,52 @@ https://restream.pdtvhd.com/memfs/b6ff2d09-e470-438f-b2e3-b96d1e39d7fc.m3u8
 https://live.pdtvhd.com/live/streams/cartoonnetwork.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/FHb38Cyy/2.png",ZooMoo Kids
 https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg01553-blueantmediaasi-zoomoonz-samsungnz/playlist.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/m28NknPP/logo-(1).png",Cartoonito
+https://live.pdtvhd.com/live/streams/cartoonito.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/gjv3pgCs/3.png",Wild Earth
 https://restream.pdtvhd.com/memfs/9d8ab217-94af-467e-9e52-cdc125b99ccd.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/C5NdJ9T0/4.png",NAT GEO
-https://live.dtvhd.com/LiveApp/streams/lovenature.m3u8
+https://restream.pdtvhd.com/memfs/0c075e85-d9f0-448e-b839-d2270d811f58.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/d3TP3CB3/logo-(2).png",LOVENATURE
+https://restream.pdtvhd.com/memfs/9e6205cb-2c2c-41ed-a7e5-831ccaade4d1.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Vvt8ZbDM/ONE.png",ONE
 https://stream.pdtvhd.com/LiveApp/streams/ONEChampionship.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/mgXJ3QH7/New-Project.png",Astro
-https://live.pdtvhd.com/live/streams/astro.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/k5qGvTwG/New-Project.png",PREMIER
-https://restream.dtvhd.com/memfs/94e924cf-f644-4f56-b5f6-fd35e0c0252c.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/Jz3rz7hy/Premier-League.png",Premier League
-https://live.dtvhd.com/live/streams/PremierLeague.m3u8
+https://restream.pdtvhd.com/memfs/f6d67cef-70e4-4275-a55d-9ded55973102.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/CxJQxk1Z/logo-(5).png",beIN Sports1
+https://live.eac-news.com/Sports/streams/beINSports.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/0jdCH1KC/logo-(6).png",sporttv1
+https://live.eac-news.com/Sports/streams/sporttv1.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/tTp3b8SD/logo.png",TRT1 Sports
+https://live.eac-news.com/Sports/streams/Trt1.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/CxJQxk1Z/logo-(5).png",beINSports1
+https://restream.dtvhd.com/memfs/a16caf2f-6085-46a4-a73f-ae0335fd8ed0.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/0jdCH1KC/logo-(6).png",sporttv1
+https://restream.dtvhd.com/memfs/fa70888e-c928-4e7c-a162-0e8ac157a25d.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/CKPKXWxy/logo-(4).png",1001TV Sports
+https://cdn.pdtvhd.com/Sports/streams/1001TVSports.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/YCgBHY0y/5.png",Sky Sport
 https://restream.pdtvhd.com/memfs/191b4b12-fa6b-4507-93d9-2b1dac47efc4.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/8CBGBTfs/skysportfootball.png",Skysportfootball
-https://restream.pdtvhd.com/memfs/2bcd84f9-2987-4fee-9eb8-a1b36bfee21b.m3u8
+https://restream.pdtvhd.com/memfs/c20b216f-8db2-43c7-b90d-da3082765ca0.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Twpk296k/laliga.png",laliga  Sport
 https://restream.pdtvhd.com/memfs/a2e31d6c-c858-46c4-a3e1-e5bc2844bcdf.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/2SHcg5Fd/6.png",beIN Sports 1
-https://restream.dtvhd.com/memfs/ad583f18-1ed1-4c0f-9a11-47f54622d874.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/MGL1jmsD/be-IN-SPORTS-8-PREMIUM.png",beIN SPORTS 8
-https://restream.pdtvhd.com/memfs/98e87097-8358-4fcd-af62-2c22477898e1.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/FHDsdJJX/Bei-N-Sports-Xtra.png",BeiN Sports Xtra
-https://restream.dtvhd.com/memfs/45601845-15bd-42c6-b071-4612ba2d788e.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/9MjfQJwF/TVRI-Sport.png",TVRI Sport
-https://ott-balancer.tvri.go.id/live/eds/SportHD/hls/SportHD.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/NfLQYWCp/TSport.png",TSport
-https://live.dtvhd.com/LiveApp/streams/tsport.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/XqThxgHf/Ty-C-Sports.png",TyC Sports
 https://amg26268-amg26268c14-freelivesports-emea-10267.playouts.now.amagi.tv/ts-us-e2-n2/playlist/amg26268-sportsstudio-tycsports-freelivesportsemea/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/X7HBDbP7/Redbull.png",Redbull
 https://rbmn-live.akamaized.net/hls/live/590964/BoRB-AT/master_6660.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/R0wq0jFR/HBO.png",HBO
-https://restream.pdtvhd.com/memfs/89189d1c-1713-4190-9730-f47473c147db.m3u8
-#EXTINF:-1 tvg-logo="https://i.postimg.cc/8zMTdLSN/HBO1.png",HBO1
-https://restream.pdtvhd.com/memfs/70f44282-1a31-4d2a-8af9-50ef15ce2e58.m3u8
+https://restream.pdtvhd.com/memfs/2dce569f-1c7d-4dbc-b1a4-d4e98bbc4818.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/8zMTdLSN/HBO1.png",HBO2
+https://restream.pdtvhd.com/memfs/526d5297-1392-49af-8538-3e73d48846b0.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/SQnR22JQ/Netflix-N.png",NETFLIX
-https://restream.dtvhd.com/memfs/2286d0b4-65b9-497e-9130-0bc43c149c4c.m3u8
+https://restream.pdtvhd.com/memfs/1e857e71-d00c-4b27-8152-9910bf55b48b.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/xdsv1SB3/History.png",History
 https://server.dtvhd.com/memfs/10a390b8-be4c-4d95-a0c3-06bdf70b0193.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/rw6bT7rK/AXN-MOVIE.png",AXN MOVIE
 https://live.pdtvhd.com/live/streams/axnmovie.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/pdnWpf6Z/Star-Movies.png",Star Movies
-https://live.dtvhd.com/LiveApp/streams/starmovies.m3u8
+https://restream.pdtvhd.com/memfs/12e0742d-8262-44ba-aa3c-8317dbd35ac4.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Fs591CtG/Cinema-HD.png",CinemaHD1
 https://live.pdtvhd.com/live/streams/cinemaworld1.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Fs591CtG/Cinema-HD.png",CinemaHD2
@@ -188,11 +198,11 @@ https://tv-trtworld.medya.trt.com.tr/master_1080.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/MT2D8JCT/8-removebg-preview.png",DW NEWS
 https://dwamdstream102.akamaized.net/hls/live/2015525-b/dwstream102/stream05/streamPlaylist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/8Cqvrd4m/mobile-app-icon-new.webp",TV5 Monde
-https://ott.tv5monde.com/Content/HLS/Live/channel(style1)/variant.m3u8
+https://ott.tv5monde.com/Content/HLS/Live/channel(info)/variant.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/9F3xjZj4/7.png",CCTV Plus
 https://cd-live-stream.news.cctvplus.com/live/smil:CHANNEL1.smil/playlist.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/HsBTNpqj/png-clipart-cnbc-logo-of-nbc-television-others-miscellaneous-television-removebg-preview.png",CNBC
-https://liveh34.vtvprime.vn/hls/CNBC/03.m3u8
+https://cdn-uk3-eu.lncnetworks.host/hls/cnbc_live/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/Bvtbp8bz/images-(1).png",France 24
 https://live-evg8.tv360.metfone.com.kh/manifest/France24-sd/playlist_480p1p1.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/wMKw6k85/b-ZWo-DTg.png",CineSony
@@ -200,19 +210,21 @@ https://a-cdn.klowdtv.com/live1/cine_720p/chunks.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/ZKnWbzHN/30atvclassicmovies-u.png",ATVClassicMovies
 https://30a-tv.com/feeds/pzaz/30atvmovies.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/hGGV2QJ8/cctv1.png",CCTV1
-https://restream.pdtvhd.com/memfs/f616af5a-d90d-413c-bc00-1141a6af8fdf.m3u8
+https://live.dtvhd.com/LiveApp/streams/cctv1.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/wMP69HKn/CCTV2.png",CCTV2
 https://live.dtvhd.com/LiveApp/streams/cctv2.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/QdcXZRfM/CCTV4.png",CCTV4
-https://restream.pdtvhd.com/memfs/ed8db5b8-10fe-4296-902f-6ce4eba9c64f.m3u8
+https://live.dtvhd.com/LiveApp/streams/cctv4.m3u8
+#EXTINF:-1 tvg-logo="https://i.postimg.cc/fRzdbSf2/6.png.png",CCTV5
+https://live.dtvhd.com/LiveApp/streams/cctv5plus.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/fRzdbSf2/6.png.png",CCTV6
-https://restream.pdtvhd.com/memfs/83ac3f7b-020b-4fe2-b95f-d263f0164334.m3u8
+https://live.dtvhd.com/LiveApp/streams/cctv6.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/k5cqBW3C/CCTV7.png",CCTV7
 https://live.dtvhd.com/LiveApp/streams/cctv7.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/m2wcK2GW/8.png.png",CCTV8
 https://live.dtvhd.com/LiveApp/streams/cctv8.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/dVNhtH13/9.png.png",CCTV9
-https://restream.pdtvhd.com/memfs/e101e570-a125-4345-a010-22a35a39c71e.m3u8
+https://live.dtvhd.com/LiveApp/streams/cctv9.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/T1ZXZ9mN/CCTV10.png",CCTV10
 https://live.dtvhd.com/LiveApp/streams/cctv10.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/R0Mz5q3Y/11.png",CCTV11
@@ -272,9 +284,9 @@ https://liveh12.vtvprime.vn/hls/HTVKey/index.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png",CaoBangTV
 https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist_w600847222_b1384000.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/mkvkP8sy/Da-Nang-TV1.png",DaNangTV1
-https://restream.pdtvhd.com/memfs/8d9dd355-c095-46e8-8e5a-fcddddc0bd16.m3u8
+https://restream.pdtvhd.com/memfs/e1e63131-d6b2-4548-a771-113fa13ad555.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/gJqWWpzS/Da-Nang-TV2.png",DaNangTV2
-https://restream.pdtvhd.com/memfs/6dbaf1ae-aac5-4682-a2c1-bd08295df8bb.m3u8
+https://livetv.mylifeisgood.net.ru/channels/startlive.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/d34nvZPf/Cao-Bang-TV.png",DienBienTV
 https://liveh34.vtvprime.vn/hls/DONGTHAPTV/03.m3u8
 #EXTINF:-1 tvg-logo="https://i.postimg.cc/0NHzgpNd/Dong-Thap-TV.png",DongThapTV

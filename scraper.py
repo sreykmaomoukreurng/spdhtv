@@ -94,6 +94,9 @@ def save_json(channels, filepath=None):
 
 
 def main():
+    import sys, io
+    sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='replace')
+
     print(f"Fetching {URL} ...")
     html = fetch_html(URL)
     print("  Page fetched OK.")
@@ -101,19 +104,18 @@ def main():
     channels = parse_channels(html)
     print(f"  Found {len(channels)} channels.\n")
 
+    # Save data FIRST (before printing which can fail on Windows)
+    save_json(channels)
+    save_m3u(channels)
+
     # Print table to console
-    print(f"{'#':<4} {'Name':<25} {'Stream URL'}")
+    print(f"\n{'#':<4} {'Name':<25} {'Stream URL'}")
     print("-" * 90)
     for i, ch in enumerate(channels, 1):
         name = ch.get("n", "").strip()
         url  = ch.get("u", "").strip()
-        # Safe print for Windows consoles that don't support all Unicode chars
-        line = f"{i:<4} {name:<25} {url}"
-        print(line.encode("utf-8", errors="replace").decode("utf-8", errors="replace"))
+        print(f"{i:<4} {name:<25} {url}")
 
-    print()
-    save_json(channels)
-    save_m3u(channels)
     print("\nDone!")
 
 
